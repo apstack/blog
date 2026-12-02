@@ -83,8 +83,8 @@ extra:
   giscus:
     repo: apstack/blog
     repo_id: R_kgDOWDfwDQ
-    category: Announcements
-    category_id: DIC_kwDOWDfwDc4DMc3p
+    category: Blog Comments
+    category_id: DIC_kwDOWDfwDc4DMdGR
     mapping: pathname
     strict: "1"
     reactions_enabled: "1"
