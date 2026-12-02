@@ -2,7 +2,7 @@
 .cache/
 site/
 # Original lossless PNG covers kept locally; web covers live in docs/assets/images/covers/
-images/
+/images/
 __pycache__/
 *.pyc
 .DS_Store
