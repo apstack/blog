@@ -107,4 +107,4 @@ By using **apcore-mcp**, you aren't just building an MCP server; you are buildin
 
 * * *
 
-**GitHub**: [aiperceivable/apcore-mcp](https://github.com/aiperceivable/apcore-mcp) | **Docs**: [apcore-mcp.aiperceivable.com](https://apcore-mcp.aiperceivable.com/)
+**GitHub**: [apstack/apcore-mcp](https://github.com/apstack/apcore-mcp) | **Docs**: [apcore-mcp.apstack.org](https://apcore-mcp.apstack.org/)

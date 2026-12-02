@@ -136,4 +136,4 @@ apcore provides that standard. Whether you are building in Python, TypeScript, o
 
 * * *
 
-**GitHub**: [aiperceivable/apcore](https://github.com/aiperceivable/apcore) | **Docs**: [apcore.aiperceivable.com](https://apcore.aiperceivable.com/)
+**GitHub**: [apstack/apcore](https://github.com/apstack/apcore) | **Docs**: [apcore.apstack.org](https://apcore.apstack.org/)

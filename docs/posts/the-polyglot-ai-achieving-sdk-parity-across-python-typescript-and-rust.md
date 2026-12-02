@@ -132,4 +132,4 @@ By synchronizing the implementation of Python, TypeScript, and Rust, apcore remo
 
 * * *
 
-**GitHub**: [apcore-python](https://github.com/aiperceivable/apcore-python) | [apcore-typescript](https://github.com/aiperceivable/apcore-typescript) | [apcore-rust](https://github.com/aiperceivable/apcore-rust) | **Docs**: [apcore.aiperceivable.com](https://apcore.aiperceivable.com/)
+**GitHub**: [apcore-python](https://github.com/apstack/apcore-python) | [apcore-typescript](https://github.com/apstack/apcore-typescript) | [apcore-rust](https://github.com/apstack/apcore-rust) | **Docs**: [apcore.apstack.org](https://apcore.apstack.org/)

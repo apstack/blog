@@ -126,4 +126,4 @@ The project remains classified as Alpha. Evaluate its contracts against a repres
 
 Start with a workflow you can inspect end to end: create it, submit it, observe it, induce a failure, and examine the resulting Run and usage history.
 
-Explore the [APFlow repository](https://github.com/aiperceivable/apflow), the [documentation](https://apflow.aiperceivable.com/), and the current [submission and recovery guide](https://github.com/aiperceivable/apflow/blob/main/docs/features/rest-api.md#durable-submission-and-recovery). Try one representative workflow, share what you learn in an issue, and star the repository to follow its development.
+Explore the [APFlow repository](https://github.com/apstack/apflow), the [documentation](https://apflow.apstack.org/), and the current [submission and recovery guide](https://github.com/apstack/apflow/blob/main/docs/features/rest-api.md#durable-submission-and-recovery). Try one representative workflow, share what you learn in an issue, and star the repository to follow its development.

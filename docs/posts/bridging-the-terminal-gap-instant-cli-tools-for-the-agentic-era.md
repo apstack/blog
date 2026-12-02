@@ -109,4 +109,4 @@ Reliable AI systems are built by developers who can "see" what their Agents are 
 
 * * *
 
-**GitHub**: [aiperceivable/apcore-cli](https://github.com/aiperceivable/apcore-cli) | **Docs**: [apcore-cli.aiperceivable.com](https://apcore-cli.aiperceivable.com/)
+**GitHub**: [apstack/apcore-cli](https://github.com/apstack/apcore-cli) | **Docs**: [apcore-cli.apstack.org](https://apcore-cli.apstack.org/)

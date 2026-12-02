@@ -91,4 +91,4 @@ The `apcore-toolkit` is the silent engine that powers the ecosystem's velocity. 
 
 ---
 
-**GitHub**: [aiperceivable/apcore-toolkit](https://github.com/aiperceivable/apcore-toolkit) | **Docs**: [apcore-toolkit.aiperceivable.com](https://apcore-toolkit.aiperceivable.com/)
+**GitHub**: [apstack/apcore-toolkit](https://github.com/apstack/apcore-toolkit) | **Docs**: [apcore-toolkit.apstack.org](https://apcore-toolkit.apstack.org/)
