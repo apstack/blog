@@ -1,0 +1,21 @@
+{% extends "main.html" %}
+{% block site_nav %}{% endblock %}
+{% block container %}
+  <div class="md-content ap-blog-listing" data-md-component="content">
+    <div class="md-content__inner ap-blog-listing-inner">
+      <div class="ap-post-grid">
+        {% for post in posts %}
+          {% set is_featured = loop.first and page.is_homepage %}
+          {% include "partials/post.html" %}
+        {% endfor %}
+      </div>
+      {% if pagination %}
+        {% block pagination %}
+          <nav class="ap-pagination" aria-label="Pagination">
+            {% include "partials/pagination.html" %}
+          </nav>
+        {% endblock %}
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,227 @@
+{% set site_url = config.extra.website_url | d("https://apstack.org", true) %}
+<header class="md-header site-header" data-md-component="header">
+  <div class="ap-wrap header-layout">
+    <div class="header-brand-group">
+      <a href="{{ site_url }}/" class="brand">
+        <span class="brand-mark-frame">
+          <img src="{{ 'assets/logo.png' | url }}" alt="" width="28" height="28" class="brand-mark">
+        </span>
+        <span class="brand-wordmark">apstack</span>
+      </a>
+      <a href="{{ '' | url }}" class="brand-note">Blog</a>
+    </div>
+
+    <div class="md-header__title" data-md-component="header-title" hidden>
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic"><span class="md-ellipsis">{{ config.site_name }}</span></div>
+        <div class="md-header__topic" data-md-component="header-topic"><span class="md-ellipsis">{{ page.title }}</span></div>
+      </div>
+    </div>
+
+    <nav id="site-navigation" class="nav-links" aria-label="Main navigation" data-open="false">
+      {# Products dropdown (mirrors ../apwebsite/src/components/common/Navbar.tsx) #}
+      <div class="nav-dropdown" data-dropdown="products" data-open="false" data-align="start">
+        <button
+          type="button"
+          class="nav-dropdown-trigger"
+          aria-expanded="false"
+          aria-controls="nav-products-menu"
+          aria-haspopup="true"
+        >
+          <span>Products</span>
+          <svg class="nav-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+        <div id="nav-products-menu" class="nav-dropdown-menu" role="menu" aria-label="Products" hidden>
+          <div class="nav-dropdown-group" role="group" aria-label="Core">
+            <div class="nav-dropdown-group-label">Core</div>
+            <a href="{{ site_url }}/products/apcore" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore</span>
+              </span>
+            </a>
+          </div>
+          <div class="nav-dropdown-group" role="group" aria-label="Surfaces">
+            <div class="nav-dropdown-group-label">Surfaces</div>
+            <a href="{{ site_url }}/products/apcore-mcp" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-mcp.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-mcp</span>
+              </span>
+            </a>
+            <a href="{{ site_url }}/products/apcore-a2a" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-a2a.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-a2a</span>
+              </span>
+            </a>
+            <a href="{{ site_url }}/products/apcore-cli" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-cli.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-cli</span>
+              </span>
+            </a>
+            <a href="{{ site_url }}/products/apcore-toolkit" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-toolkit.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-toolkit</span>
+              </span>
+            </a>
+          </div>
+          <div class="nav-dropdown-group" role="group" aria-label="Ecosystem">
+            <div class="nav-dropdown-group-label">Ecosystem</div>
+            <a href="{{ site_url }}/products/apflow" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apflow.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apflow</span>
+              </span>
+            </a>
+            <a href="{{ site_url }}/products/apexe" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apexe.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apexe</span>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="{{ site_url }}/#golden-path">Architecture</a>
+
+      {# Docs dropdown (mirrors ../apwebsite/src/components/common/Navbar.tsx) #}
+      <div class="nav-dropdown" data-dropdown="docs" data-open="false" data-align="end">
+        <button
+          type="button"
+          class="nav-dropdown-trigger"
+          aria-expanded="false"
+          aria-controls="nav-docs-menu"
+          aria-haspopup="true"
+        >
+          <span>Docs</span>
+          <svg class="nav-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
+        <div id="nav-docs-menu" class="nav-dropdown-menu" role="menu" aria-label="Docs" hidden>
+          <div class="nav-dropdown-group" role="group" aria-label="Core">
+            <div class="nav-dropdown-group-label">Core</div>
+            <a href="https://apcore.apstack.org/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore</span>
+              </span>
+              <svg class="nav-dropdown-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+            </a>
+          </div>
+          <div class="nav-dropdown-group" role="group" aria-label="Surfaces">
+            <div class="nav-dropdown-group-label">Surfaces</div>
+            <a href="https://surfaces.apstack.org/mcp/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-mcp.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-mcp</span>
+              </span>
+              <svg class="nav-dropdown-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+            </a>
+            <a href="https://surfaces.apstack.org/a2a/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-a2a.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-a2a</span>
+              </span>
+              <svg class="nav-dropdown-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+            </a>
+            <a href="https://surfaces.apstack.org/cli/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-cli.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-cli</span>
+              </span>
+              <svg class="nav-dropdown-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+            </a>
+            <a href="https://surfaces.apstack.org/toolkit/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apcore-toolkit.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apcore-toolkit</span>
+              </span>
+              <svg class="nav-dropdown-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+            </a>
+          </div>
+          <div class="nav-dropdown-group" role="group" aria-label="Ecosystem">
+            <div class="nav-dropdown-group-label">Ecosystem</div>
+            <a href="https://apflow.apstack.org/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apflow.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apflow</span>
+              </span>
+              <svg class="nav-dropdown-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+            </a>
+            <a href="https://apexe.apstack.org/" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <span class="nav-dropdown-item-label">
+                <img src="{{ 'assets/images/products/apexe.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
+                <span>apexe</span>
+              </span>
+              <svg class="nav-dropdown-external" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a href="{{ '' | url }}" class="nav-link-blog{% if not (page and page.url == 'tags/') %} is-active{% endif %}">Blog</a>
+      <a href="{{ 'tags/' | url }}" class="{% if page and page.url == 'tags/' %}is-active{% endif %}">Tags</a>
+
+      <a href="https://github.com/apstack" target="_blank" rel="noopener noreferrer" class="nav-github">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+          <path d="M9 18c-4.51 2-5-2-7-2"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+    </nav>
+
+    <div class="header-utilities">
+      {% if "material/search" in config.plugins %}
+        {% set search = config.plugins["material/search"] | attr("config") %}
+        {% if search.enabled %}
+          <label class="ap-search-trigger" for="__search" title="Search articles (/)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span class="ap-search-label">Search</span>
+            <kbd class="ap-search-kbd">/</kbd>
+          </label>
+          {% include "partials/search.html" %}
+        {% endif %}
+      {% endif %}
+
+      <button
+        id="ap-nav-toggle"
+        class="nav-menu-toggle"
+        type="button"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="site-navigation"
+      >
+        <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+        </svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

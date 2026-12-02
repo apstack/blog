@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+  >
+  {% set og_title = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else config.site_name)) %}
+  {% set og_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) %}
+  {% set og_img = (config.site_url ~ page.meta.cover) if (page and page.meta and page.meta.cover) else (config.site_url ~ 'assets/og-image.png') %}
+  <meta property="og:site_name" content="apstack Blog">
+  <meta property="og:type" content="{{ 'article' if (page and page.meta and page.meta.date) else 'website' }}">
+  <meta property="og:title" content="{{ og_title | e }}">
+  <meta property="og:description" content="{{ og_desc | e }}">
+  {% if page and page.canonical_url %}
+    <meta property="og:url" content="{{ page.canonical_url }}">
+  {% endif %}
+  <meta property="og:image" content="{{ og_img }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ og_title | e }}">
+  <meta name="twitter:description" content="{{ og_desc | e }}">
+  <meta name="twitter:image" content="{{ og_img }}">
+{% endblock %}
+
+{% block hero %}
+  <div id="site-top" aria-hidden="true"></div>
+  {% if page and (page.is_homepage or (page.url and (page.url.startswith('category/') or page.url.startswith('archive/') or page.url.startswith('page/')))) %}
+    <section class="ap-blog-hero">
+      <div class="ocean-backdrop ocean-backdrop-product" aria-hidden="true">
+        <div class="ocean-caustic ocean-caustic-1"></div>
+        <div class="ocean-caustic ocean-caustic-2"></div>
+        <svg class="ocean-crest-art" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="blogCrestStroke" x1="15%" y1="0%" x2="90%" y2="100%">
+              <stop offset="0%" stop-color="#38c3e0" stop-opacity="0.45"/>
+              <stop offset="50%" stop-color="#1e6bb8" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="#0f3e72" stop-opacity="0.06"/>
+            </linearGradient>
+            <linearGradient id="blogCrestFill" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#38c3e0" stop-opacity="0.14"/>
+              <stop offset="55%" stop-color="#1e6bb8" stop-opacity="0.09"/>
+              <stop offset="100%" stop-color="#155091" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="blogSwellBack" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38c3e0" stop-opacity="0.09"/>
+              <stop offset="48%" stop-color="#1e6bb8" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#38c3e0" stop-opacity="0.1"/>
+            </linearGradient>
+            <linearGradient id="blogSwellMid" x1="100%" y1="0%" x2="0%" y2="0%">
+              <stop offset="0%" stop-color="#0f3e72" stop-opacity="0.1"/>
+              <stop offset="52%" stop-color="#1e6bb8" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#38c3e0" stop-opacity="0.07"/>
+            </linearGradient>
+            <linearGradient id="blogFoamLine" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#38c3e0" stop-opacity="0"/>
+              <stop offset="30%" stop-color="#38c3e0" stop-opacity="0.5"/>
+              <stop offset="70%" stop-color="#1e6bb8" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#38c3e0" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M-80 110 C210 55, 440 165, 760 105 C1060 45, 1250 115, 1520 70" stroke="url(#blogCrestStroke)" stroke-width="1.2" opacity="0.55"/>
+          <g class="ocean-logo-echo">
+            <path d="M980 28 C1085 -45, 1275 -15, 1315 110 C1342 200, 1275 305, 1145 340 C1248 282, 1280 185, 1248 112 C1215 32, 1085 10, 1002 72 Z" fill="url(#blogCrestFill)"/>
+            <circle cx="994" cy="54" r="2.8" fill="#38c3e0" opacity="0.42"/>
+            <circle cx="1296" cy="86" r="3.2" fill="#38c3e0" opacity="0.28"/>
+          </g>
+          <g class="ocean-swell ocean-swell-back">
+            <path d="M-120 310 C180 255, 440 365, 760 305 C1060 250, 1280 345, 1560 290 L1560 430 L-120 430 Z" fill="url(#blogSwellBack)"/>
+          </g>
+          <g class="ocean-swell ocean-swell-mid">
+            <path d="M-120 350 C220 300, 500 398, 840 342 C1140 292, 1340 375, 1560 330 L1560 430 L-120 430 Z" fill="url(#blogSwellMid)"/>
+            <path d="M-120 350 C220 300, 500 398, 840 342 C1140 292, 1340 375, 1560 330" stroke="url(#blogFoamLine)" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+      <div class="ap-wrap ap-blog-hero-inner">
+        <div class="ap-hero-kicker">
+          <span class="ap-eyebrow">
+            <span class="ap-eyebrow-dot" aria-hidden="true"></span>
+            apstack · Engineering Blog
+          </span>
+          <a href="{{ 'feed_rss_created.xml' | url }}" class="ap-rss-pill" title="Subscribe via RSS">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
+            </svg>
+            RSS Feed
+          </a>
+        </div>
+        {% if page.url and page.url.startswith('category/') %}
+          <h1 class="ap-blog-hero-title">Category: <span>{{ page.title }}</span></h1>
+          <p class="ap-blog-hero-desc">Articles in <strong>{{ page.title }}</strong> from the AI-Perceivable Stack engineering team.</p>
+        {% elif page.url and page.url.startswith('archive/') %}
+          <h1 class="ap-blog-hero-title">Archive: <span>{{ page.title }}</span></h1>
+          <p class="ap-blog-hero-desc">Published articles from <strong>{{ page.title }}</strong> across the apstack ecosystem.</p>
+        {% else %}
+          <h1 class="ap-blog-hero-title">Engineering the <span>AI-Perceivable Stack.</span></h1>
+          <p class="ap-blog-hero-desc">Architecture deep dives, protocol design, and engineering notes on <strong>apcore</strong>, <strong>apexe</strong>, <strong>apflow</strong>, and governed agent execution.</p>
+        {% endif %}
+        <nav class="ap-category-bar" aria-label="Blog topics">
+          <a href="{{ '' | url }}" class="ap-cat-pill{% if page.is_homepage %} is-active{% endif %}">All Posts</a>
+          <a href="{{ 'category/manifesto--vision/' | url }}" class="ap-cat-pill{% if page.url == 'category/manifesto--vision/' %} is-active{% endif %}">Manifesto &amp; Vision</a>
+          <a href="{{ 'category/architecture--runtime/' | url }}" class="ap-cat-pill{% if page.url == 'category/architecture--runtime/' %} is-active{% endif %}">Architecture &amp; Runtime</a>
+          <a href="{{ 'category/surfaces--ecosystem/' | url }}" class="ap-cat-pill{% if page.url == 'category/surfaces--ecosystem/' %} is-active{% endif %}">Surfaces &amp; Ecosystem</a>
+          <a href="{{ 'tags/' | url }}" class="ap-cat-pill ap-cat-pill-subtle">Browse Tags →</a>
+        </nav>
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

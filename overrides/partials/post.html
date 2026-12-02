@@ -1,0 +1,49 @@
+<article class="ap-post-card{% if is_featured %} ap-post-card--featured{% endif %}">
+  {% if post.meta and post.meta.cover %}
+    <a href="{{ post.url | url }}" class="ap-post-card__media" tabindex="-1" aria-hidden="true">
+      <img
+        src="{{ post.meta.cover | url }}"
+        alt="{{ post.title | e }}"
+        loading="{{ 'eager' if is_featured else 'lazy' }}"
+        decoding="async"
+      >
+    </a>
+  {% endif %}
+
+  <div class="ap-post-card__body">
+    <div class="ap-post-card__meta">
+      {% if post.categories %}
+        {% for category in post.categories %}
+          <a href="{{ category.url | url }}" class="ap-post-cat">{{ category.title }}</a>
+        {% endfor %}
+      {% endif %}
+      <time datetime="{{ post.config.date.created }}" class="ap-post-date">
+        {{- post.config.date.created | date -}}
+      </time>
+      {% if post.config.readtime %}
+        {% set time = post.config.readtime %}
+        <span class="ap-post-dot" aria-hidden="true">·</span>
+        <span class="ap-post-readtime">
+          {% if time == 1 %}{{ lang.t("readtime.one") }}{% else %}{{ lang.t("readtime.other") | replace("#", time) }}{% endif %}
+        </span>
+      {% endif %}
+    </div>
+
+    <h2 class="ap-post-card__title">
+      <a href="{{ post.url | url }}">{{ post.title }}</a>
+    </h2>
+
+    {% if post.meta and post.meta.description %}
+      <p class="ap-post-card__excerpt">{{ post.meta.description }}</p>
+    {% endif %}
+
+    <div class="ap-post-card__footer">
+      <a href="{{ post.url | url }}" class="ap-post-readmore">
+        <span>Read article</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</article>

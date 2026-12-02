@@ -1,0 +1,29 @@
+{% set giscus = config.extra.giscus %}
+{% if giscus and page and page.meta and page.meta.date and page.meta.comments is not sameas false %}
+  <section class="ap-comments" aria-labelledby="__comments">
+    <div class="ap-comments__header">
+      <h2 id="__comments" class="ap-comments__title">Comments</h2>
+      <p class="ap-comments__note">
+        Join the discussion via
+        <a href="https://github.com/{{ giscus.repo }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.
+      </p>
+    </div>
+    <script
+      src="https://giscus.app/client.js"
+      data-repo="{{ giscus.repo }}"
+      data-repo-id="{{ giscus.repo_id }}"
+      data-category="{{ giscus.category }}"
+      data-category-id="{{ giscus.category_id }}"
+      data-mapping="{{ giscus.mapping }}"
+      data-strict="{{ giscus.strict }}"
+      data-reactions-enabled="{{ giscus.reactions_enabled }}"
+      data-emit-metadata="{{ giscus.emit_metadata }}"
+      data-input-position="{{ giscus.input_position }}"
+      data-theme="{{ giscus.theme }}"
+      data-lang="{{ giscus.lang }}"
+      data-loading="{{ giscus.loading }}"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+{% endif %}
