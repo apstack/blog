@@ -119,4 +119,4 @@ The era of "building a custom harness" is coming to an end. To scale the next ge
 
 *This is Article #32 of the* ***Building the AI-Perceivable World*** *series. Join us in standardizing the future of autonomy.*
 
-**GitHub**: [aiperceivable/apcore](https://github.com/aiperceivable/apcore)
+**GitHub**: [apstack/apcore](https://github.com/apstack/apcore)

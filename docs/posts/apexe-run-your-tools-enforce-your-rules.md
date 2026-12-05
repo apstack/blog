@@ -42,7 +42,7 @@ Its deterministic scanner reads CLI help, man pages, and shell completions. It t
 
 That makes an existing command a candidate for a structured interface. A consumer can inspect its declared inputs; an operator can review its annotations and policy; the executor can validate a request before starting a subprocess.
 
-Discovery also has to respect the machine it runs on. A command named `ls` may be BSD, GNU, or another implementation. apexe detects variants and applies matching reviewed overlays from an external rules corpus, normally [cli-permissions](https://github.com/aiperceivable/cli-permissions). Those overlays supply curated command facts that automated discovery can miss.
+Discovery also has to respect the machine it runs on. A command named `ls` may be BSD, GNU, or another implementation. apexe detects variants and applies matching reviewed overlays from an external rules corpus, normally [cli-permissions](https://github.com/apstack/cli-permissions). Those overlays supply curated command facts that automated discovery can miss.
 
 The result is a contract tied to the installed tool and applicable rules. Coverage still depends on what the tool exposes and what has been reviewed.
 
@@ -132,7 +132,7 @@ apexe hook claude
 
 It rewrites simple external commands through `updatedInput` and leaves builtins, pipelines, redirections, and compound commands alone — a one-shot `apexe sh -c` would not preserve their semantics, so those keep relying on the installed PATH shims. An `--persistent` mode routes every Bash call through a detached governed session that keeps `cd`, variables, functions, and aliases across calls; it is experimental, with an idle timeout and an explicit stop.
 
-Prefer the hook or the shell path over the Skill. Keep the [shared Agent Skill](https://github.com/aiperceivable/apexe/blob/main/docs/agent-skill.md) for hosts that cannot be configured either way — it remains the fallback, not the enforcement mechanism.
+Prefer the hook or the shell path over the Skill. Keep the [shared Agent Skill](https://github.com/apstack/apexe/blob/main/docs/agent-skill.md) for hosts that cannot be configured either way — it remains the fallback, not the enforcement mechanism.
 
 ## Choose the interface that fits the consumer
 
@@ -185,7 +185,7 @@ apexe serve --openapi ./openapi.yaml \
 
 The initial proxy surface supports path parameters, query parameters for GET/DELETE/HEAD/OPTIONS/TRACE, JSON bodies for POST/PUT/PATCH, and JSON responses. Multipart uploads, per-input header/cookie parameters, and non-JSON responses are outside that surface. Specification-fetch credentials, upstream API credentials, and incoming client credentials stay separate.
 
-This is a server feature. Local `exec`, PATH shims, and `apexe-sh` execute CLI commands. Remote APIs retain responsibility for their own data authorization. The [OpenAPI guide](https://github.com/aiperceivable/apexe/blob/main/docs/openapi.md) includes a runnable example using a temporary local API.
+This is a server feature. Local `exec`, PATH shims, and `apexe-sh` execute CLI commands. Remote APIs retain responsibility for their own data authorization. The [OpenAPI guide](https://github.com/apstack/apexe/blob/main/docs/openapi.md) includes a runnable example using a temporary local API.
 
 ## Give execution decisions a concrete basis
 
@@ -199,7 +199,7 @@ Several controls work together on governed CLI calls:
 - **Environment policy** follows the entry point. Captured execution — MCP, A2A, and module JSON — clears the environment and passes a small allowlist, so secrets in apexe's environment cannot leak to a wrapped tool. Local `exec`, PATH shims, and `apexe sh` inherit the caller's environment so credential helpers that read `GH_TOKEN`, `AWS_PROFILE`, `KUBECONFIG`, or `SSH_AUTH_SOCK` keep working, while dynamic-loader variables (`LD_PRELOAD`, `LD_LIBRARY_PATH`, `DYLD_*`) are removed before the child starts. That inheritance is a trust decision, not a gap: a locally executed tool can use your credentials.
 - **Audit records** capture executions, refusals, and ACL decisions without storing argument values in the audit trail, and mark the execution tier that was used.
 
-These controls have a defined reach. apexe is **not an OS sandbox**: an allowed process runs with the host process's privileges. The calling shell owns pipes and redirections, and schema-based path checks cover declared path arguments rather than every file a process could access. The launcher changes command lookup order — `apexe sh --locked` narrows `PATH` to the shim directory plus explicit `--allow-path` entries, but absolute paths, builtins, functions, and `sudo` still run outside it. The scanned tier validates argv without turning inferred grammar into a reviewed contract. Deploy apexe within the account, container, VM, or OS isolation boundary your workload needs; the [threat model](https://github.com/aiperceivable/apexe/blob/main/docs/threat-model.md) explains that boundary.
+These controls have a defined reach. apexe is **not an OS sandbox**: an allowed process runs with the host process's privileges. The calling shell owns pipes and redirections, and schema-based path checks cover declared path arguments rather than every file a process could access. The launcher changes command lookup order — `apexe sh --locked` narrows `PATH` to the shim directory plus explicit `--allow-path` entries, but absolute paths, builtins, functions, and `sudo` still run outside it. The scanned tier validates argv without turning inferred grammar into a reviewed contract. Deploy apexe within the account, container, VM, or OS isolation boundary your workload needs; the [threat model](https://github.com/apstack/apexe/blob/main/docs/threat-model.md) explains that boundary.
 
 ## Keep the contract useful as tools change
 
@@ -209,7 +209,7 @@ A CLI upgrade can change the interface an agent relies on. `apexe verify` compar
 apexe verify --report ./drift-report.json
 ```
 
-Optional explicit behavioral cases test concrete invocations. Recorded evidence is tied to binding, binary, and case digests; changed or missing inputs invalidate earned confidence. That evidence is scoped to the cases tested. The [verification guide](https://github.com/aiperceivable/apexe/blob/main/docs/verification.md) covers admission rules and the separate OS isolation used for those cases.
+Optional explicit behavioral cases test concrete invocations. Recorded evidence is tied to binding, binary, and case digests; changed or missing inputs invalidate earned confidence. That evidence is scoped to the cases tested. The [verification guide](https://github.com/apstack/apexe/blob/main/docs/verification.md) covers admission rules and the separate OS isolation used for those cases.
 
 Coverage is worth auditing too, because a narrowed overlay is a way to lose a route quietly:
 
@@ -223,6 +223,6 @@ That report lists the routes each overlay left out of the declared surface — n
 
 Pick a trusted installed CLI and a small task. Initialize coverage, review its binding and policy, inspect a preflight, and examine the resulting audit record. Then make it unavoidable for one agent host and run the same task from inside that agent.
 
-apexe is written in Rust and licensed under Apache-2.0. Start with the [repository](https://github.com/aiperceivable/apexe), choose a [prebuilt binary](https://github.com/aiperceivable/apexe/releases) or source installation, and follow the [quick start](https://github.com/aiperceivable/apexe/blob/main/docs/quickstart.md) and the [shell integration guide](https://github.com/aiperceivable/apexe/blob/main/docs/agent-shell.md).
+apexe is written in Rust and licensed under Apache-2.0. Start with the [repository](https://github.com/apstack/apexe), choose a [prebuilt binary](https://github.com/apstack/apexe/releases) or source installation, and follow the [quick start](https://github.com/apstack/apexe/blob/main/docs/quickstart.md) and the [shell integration guide](https://github.com/apstack/apexe/blob/main/docs/agent-shell.md).
 
 We would like to hear which CLI or API you want to bring into a governed agent workflow—and which execution decision you need to be able to explain.

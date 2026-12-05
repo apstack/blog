@@ -121,4 +121,4 @@ That's how the tax comes off.
 
 * * *
 
-*Open source · Apache-2.0 ·* [*github.com/aiperceivable*](https://github.com/aiperceivable) *Read the spec:* [*PROTOCOL_SPEC.md*](https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md)
+*Open source · Apache-2.0 ·* [*github.com/apstack*](https://github.com/apstack) *Read the spec:* [*PROTOCOL_SPEC.md*](https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md)
