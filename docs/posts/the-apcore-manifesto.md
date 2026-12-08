@@ -119,4 +119,4 @@ That's how the tax comes off.
 
 * * *
 
-*Open source · Apache-2.0* · [APCore repository](https://github.com/apstack/apcore) · [Protocol specification](https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md)
+*Open source · Apache-2.0* · [APStack on GitHub](https://github.com/apstack) · [APCore repository](https://github.com/apstack/apcore) · [Protocol specification](https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md)
