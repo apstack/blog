@@ -17,9 +17,7 @@ tags:
 - safety
 - ai-safety
 cover: assets/images/covers/the-11-step-execution-pipeline-a-secured-journey-for-every-call.jpg
-description: When an AI Agent calls a tool, we often think of it as a simple "request-response"
-  event. But in the apcore world, every call is a mission-critical journey. Whether
-  you are invoking a…
+description: Follow APCore's standard execution strategy from context creation and governance checks to validation and results.
 ---
 
 # The 11-Step Execution Pipeline: A Secured Journey for Every Call
@@ -35,21 +33,21 @@ This pipeline is the "Heart" of the apcore engine. It ensures that every interac
 
 ## The apcore Execution Pipeline
 
-Every call through the `Executor.call()` method follows this deterministic path:
+The standard `Executor.call()` strategy defines the following 11 steps. A deployment can select or customize its strategy, and the ACL, approval, and middleware steps consult their configured providers. [Execution pipeline reference](https://apcore.apstack.org/features/execution-pipeline/).
 
 1.  **Context Processing**: Create or update the `Context`. Generate a `trace_id` (if one doesn't exist) and update the `caller_id` and `call_chain`.
     
-2.  **Safety Checks**: Verify the maximum call depth (default 8) to prevent circular calls from crashing the system.
+2.  **Call Chain Guard** checks call depth (32 by default), circular calls, and repeated module calls.
     
 3.  **Module Lookup**: Find the target module in the **Registry** using its Canonical ID.
     
-4.  **ACL Check**: Perform the first-match-wins **Access Control List** check. Does the caller have permission to invoke the target?
+4.  **ACL Check** evaluates the attached access control list, when present.
     
-5.  **Approval Gate**: Check if the module is marked as `requires_approval`. If so, pause execution and wait for a human or automated response.
+5.  **Approval Gate** evaluates the effective approval requirement and obtains a decision before continuing when approval is required.
     
-6.  **Input Validation**: Validate the incoming `dict` against the module's `input_schema` (JSON Schema Draft 2020-12).
+6.  **Middleware `before()`** runs the registered hooks, which can rewrite the inputs.
     
-7.  **Middleware:** `before()`: Execute all registered middleware's `before()` hooks in sequence (e.g., logging, metrics, caching).
+7.  **Input Validation** validates the resulting inputs against the module's `input_schema`.
     
 8.  **Module Execution**: The actual `module.execute(inputs, context)` call. This is where your business logic runs.
     
@@ -62,31 +60,27 @@ Every call through the `Executor.call()` method follows this deterministic path:
 
 * * *
 
-## Why 11 Steps? (The Real-World Case of `apflow`)
+## The execution pipeline in FlowVane { #why-11-steps-the-real-world-case-of-apflow }
 
-You might wonder: "Isn't 11 steps overkill?"
+**FlowVane** uses the apcore executor for its public orchestration capabilities. When a caller invokes a module through REST, MCP, A2A, or CLI, the deployment's verified identity, access rules, and approval policy apply to that call.
 
-The answer lies in products like **apflow**, our distributed task orchestration framework. In a cluster environment, where tasks are moving between nodes, you cannot afford "fuzzy" execution.
+### Traceability in distributed workflows { #traceability-at-scale }
 
-### Traceability at Scale
+FlowVane preserves Run history and records the individual invocations that contribute to it. Operators can use those records to investigate retries and execution outcomes. [FlowVane overview](flowvane-orchestration-that-ai-agents-can-discover-invoke-and-operate.md).
 
-By enforcing **Step 1 (Context Processing)**, apflow ensures that a task triggered by a user's web request keeps the same `trace_id` even as it moves from the Leader node to a remote Worker node. This is the only way to debug a "hallucinating" Agent in a distributed environment.
+<span id="security-without-borders" tabindex="-1"></span>
 
-### Governance in Autonomy
+### Policy checks for orchestration capabilities { #governance-in-autonomy }
 
-**Step 5 (Approval Gate)** is critical for apflow's A2A (Agent-to-Agent) support. If an "Analyst Agent" wants to call a "Payment Agent," apflow uses this step to pause the workflow and wait for a human "Manager" to click "Approve" in the dashboard. Without this step, the system would lack a "Safety Valve."
-
-### Security Without Borders
-
-**Step 4 (ACL Check)** allows apflow to enforce "Role-Based" security. A `RestExecutor` node might only be allowed to call `common.*` modules, while a `SystemInfoExecutor` node might have broader access.
+A budget reconciliation module can require approval. FlowVane omits approval-required skills from the public A2A Agent Card and applies the deployment's policy when a caller invokes the module. [APCore bridge](https://flowvane.apstack.org/features/apcore-bridge/).
 
 * * *
 
 ## Technical Rigor: Middleware & Error Guidance
 
-The pipeline isn't just a set of checks; it’s an extension point. In **Step 7 and 10**, you can inject custom logic via Middleware.
+Steps 6 and 10 run middleware around module execution. The before hooks run ahead of input validation, so the validator checks the values the module will receive.
 
-And if any step fails? apcore doesn't just throw a traceback. It provides **Self-Healing Guidance**. If validation fails at **Step 6**, the pipeline returns an error with `ai_guidance`, telling the Agent exactly how to fix the input and retry.
+Input validation errors at step 7 include structured failure details and can carry `ai_guidance` to help callers correct their inputs.
 
 * * *
 
@@ -94,7 +88,7 @@ And if any step fails? apcore doesn't just throw a traceback. It provides **Self
 
 Reliability in AI systems is not an accident; it is a structural property of the execution pipeline. By enforcing an 11-step journey, **apcore** ensures that every AI call is as secure and predictable as a high-performance database transaction.
 
-**Next up:** [**Strict Schema Enforcement: The Bedrock of AI Reliability**](https://blog.apstack.org/strict-schema-enforcement-the-bedrock-of-ai-reliability/)
+Continue with the [schema definition guide](https://apcore.apstack.org/guides/schema-definition/).
 
 * * *
 

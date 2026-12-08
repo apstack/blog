@@ -19,9 +19,7 @@ tags:
 - agent-skills
 - skills-development
 cover: assets/images/covers/behavioral-annotations-why-readonly-and-destructive-guide-llm-planning.jpg
-description: In a previous post, we discussed how Schemas act as the "Postman" of
-  the apcore ecosystem—ensuring that data is delivered in the correct format. But
-  knowing how to deliver a message…
+description: Use APCore behavior annotations to distinguish reads, destructive operations, and calls that require approval.
 ---
 
 # Behavioral Annotations: Why readonly and destructive guide LLM Planning
@@ -49,13 +47,13 @@ By providing this semantic layer, we move from "Code-Calling" to "Skill-Perceivi
 
 The apcore protocol defines several standardized annotations that are mapped directly to LLM-readable hints:
 
-1.  `readonly`: Tells the AI that this operation has no side effects. It’s safe to call during the discovery phase and safe to retry infinitely.
+1.  `readonly` declares that the operation does not modify state. A read can still be expensive, expose sensitive data, or return different results over time. Apply authorization and retry limits.
     
-2.  `destructive`: The opposite of readonly. It warns the AI that data will be permanently modified or deleted.
+2.  `destructive` marks operations with destructive effects, such as deletion. A module can also modify state without being destructive.
     
-3.  `idempotent`: Tells the AI that calling this module twice with the same inputs has the same effect as calling it once. This is critical for network reliability—the Agent knows it can safely retry a failed call.
+3.  `idempotent` declares that repeating a call with the same inputs has the same effect as making it once. Retry decisions still depend on the operation's contract and the failure outcome.
     
-4.  `requires_approval`: The ultimate safety valve. It tells the apcore Executor to pause and wait for a human "Yes" before proceeding.
+4.  `requires_approval` marks a call for approval before execution when the strategy includes the approval gate. The configured handler determines how the decision is obtained.
     
 5.  `open_world`: Informs the AI that this module interacts with systems outside your immediate control (e.g., sending an email or querying an external API).
     
@@ -79,16 +77,16 @@ Without these annotations, the Agent is "blind." It executes the plan first and 
 
 * * *
 
-## Real-World Case: `apexe`
+## Behavioral annotations in CallPact { #real-world-case-apexe }
 
-The power of automated annotations is a highlight of **apexe**, our tool for wrapping existing CLIs. When you run `apexe scan git`, it doesn't just extract the parameters. It uses pattern matching to classify the commands:
+**CallPact** wraps existing CLIs. When you run `callpact scan git`, it extracts parameters and can classify commands using patterns and reviewed rules. The resulting annotations can inform your access rules:
 
-*   `git status` and `git log` are automatically marked as `readonly: true`.
+*   Command-name patterns can classify `git status` as read-only and `git reset` as destructive.
     
-*   `git push --force` and `git reset --hard` are marked as `destructive: true`.
+*   When interactive approval is enabled, an escalating argument such as `--force` on `git push` can trigger approval for that call. The command-level risk label and the flag-based approval decision are separate. [CallPact user manual](https://callpact.apstack.org/user-manual/).
     
 
-By simply scanning your help text, apexe creates a "Safe Workspace" where an AI Agent can browse your repository without accidentally blowing up your production branch.
+Scanning produces metadata. The configured access rules and approval checks govern which calls an agent can make. [CallPact overview](callpact-run-your-tools-enforce-your-rules.md).
 
 * * *
 
@@ -96,7 +94,7 @@ By simply scanning your help text, apexe creates a "Safe Workspace" where an AI 
 
 Engineering for AI means engineering for **Cognitive Safety**. By using **apcore Behavioral Annotations**, you turn your raw functions into "Professional Skills." You give the AI the wisdom it needs to plan responsibly, reducing token waste and preventing Agentic disasters.
 
-**Next up:** [**Context Object: State Management and Trace Propagation**](https://blog.apstack.org/context-object-state-management-and-trace-propagation/)
+Continue with the [Context Object reference](https://apcore.apstack.org/features/context-object/).
 
 * * *
 

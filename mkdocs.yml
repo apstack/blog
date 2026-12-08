@@ -1,5 +1,5 @@
 site_name: apstack Blog
-site_description: Engineering deep dives, design principles, and updates on apcore, apexe, apflow, and the AI-Perceivable software stack.
+site_description: Engineering deep dives, design principles, and updates on apcore, apcore-kit, CallPact, FlowVane, and the AI-Perceivable software stack.
 site_url: https://blog.apstack.org/
 site_author: apstack Team
 repo_url: https://github.com/apstack
@@ -50,6 +50,9 @@ plugins:
       categories:
         - categories
         - tags
+
+hooks:
+  - hooks/rss.py
 
 markdown_extensions:
   - tables

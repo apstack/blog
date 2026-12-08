@@ -64,11 +64,11 @@ apcore is an **AI-Perceivable module standard**. Every apcore module declares:
 
 1.  **A typed input schema and output schema.** No optional. No "you can also pass..." Schemas are mandatory and validated at the executor boundary.
     
-2.  **A description.** Plain text, ≤200 characters, used for discovery. The model picks the right tool from a table of these.
+2.  **A description.** A short plain-text summary used for discovery. The standard recommends 200 characters or fewer unless a deployment sets its own limit.
     
 3.  **Behavioral annotations.** `readonly`, `destructive`, `idempotent`, `requires_approval`. The agent learns what a call does *to the world* before invoking it.
     
-4.  **A directory-as-ID address.** A module's filesystem path is its identity. No registry to maintain, no manual registration. Move the file, the ID moves with it.
+4.  **A canonical ID.** Directory-based discovery derives IDs from module paths. Programmatic registration can supply an ID explicitly.
     
 
 Together, these turn opaque code into capabilities a model can read directly — which is the only thing that lets an agent stop guessing.
@@ -77,9 +77,9 @@ Together, these turn opaque code into capabilities a model can read directly —
 
 *   **Schema is enforced, not encouraged.** A module with a missing or invalid schema cannot register. Optional safety is no safety.
     
-*   **ACL defaults to deny.** Every inter-module call requires an explicit allow. Default-allow is how agents end up wiring money to attackers.
+*   **Access policy is explicit.** When the standard strategy has a loaded ACL, its rules control access. An ACL denies unmatched calls by default unless the operator sets a different default. Load an ACL to enable that enforcement. [ACL configuration](https://apcore.apstack.org/guides/acl-configuration/)
     
-*   **Destructive actions can require approval.** When an agent is about to do something irreversible — delete data, send a payment, post to production — the executor pauses for a human signal. This is the only moment of human intervention in an autonomous loop, and it has to live as deep as the standard.
+*   **Destructive actions can require approval.** The standard strategy checks the effective approval requirement before executing the module. Under the default policy, a call that requires approval is denied if no handler is available.
     
 *   **The standard is language-agnostic.** Python, TypeScript, and Rust SDKs share one specification, one set of conformance fixtures, one normative document. A behavior that diverges between SDKs is a bug.
     
@@ -88,15 +88,13 @@ Together, these turn opaque code into capabilities a model can read directly —
 
 These are not features. They are the floor.
 
-## What apcore is not
+## Where apcore fits { #what-apcore-is-not }
 
-*   It is **not an AI framework.** It does not run prompts, route models, or train anything.
+*   **Module construction.** apcore defines how applications turn code into capabilities and govern their execution.
     
-*   It is **not an MCP replacement.** apcore-mcp exposes apcore modules over MCP. Same for A2A, REST, CLI.
+*   **MCP and other integrations.** APCore Kit exposes apcore modules through MCP, A2A, and CLI. Framework adapters can also expose them over REST. [APCore Kit](https://apcore-kit.apstack.org/)
     
-*   It is **not a workflow engine.** That is what apflow is for.
-    
-*   It is the **module construction layer** beneath all of those — the thing that turns code into a capability.
+*   **Workflow orchestration.** FlowVane runs distributed workflows built from tasks. [FlowVane overview](flowvane-orchestration-that-ai-agents-can-discover-invoke-and-operate.md)
     
 
 We resist the temptation to expand. A standard that does too much stops being a standard.
@@ -121,4 +119,4 @@ That's how the tax comes off.
 
 * * *
 
-*Open source · Apache-2.0 ·* [*github.com/aiperceivable*](https://github.com/aiperceivable) *Read the spec:* [*PROTOCOL_SPEC.md*](https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md)
+*Open source · Apache-2.0* · [APCore repository](https://github.com/apstack/apcore) · [Protocol specification](https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md)

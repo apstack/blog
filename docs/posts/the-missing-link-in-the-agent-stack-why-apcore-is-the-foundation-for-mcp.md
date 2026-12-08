@@ -7,15 +7,14 @@ authors:
 categories:
 - Surfaces & Ecosystem
 tags:
+- apcore-kit
 - mcp
 - mcp-server
 - model-context-protocol
 - ai-agent
 - ai-agent-development
 cover: assets/images/covers/the-missing-link-in-the-agent-stack-why-apcore-is-the-foundation-for-mcp.jpg
-description: If you’ve been following the AI Agent space recently, you’ve likely been
-  hit with a wave of acronyms and frameworks. Anthropic released MCP (Model Context
-  Protocol). OpenAI has…
+description: Use the MCP integration in APCore Kit to expose registered modules as MCP tools.
 ---
 
 # The Missing Link in the Agent Stack: Why apcore is the Foundation for MCP
@@ -56,9 +55,9 @@ Anthropic’s MCP is a brilliant **transport protocol**. It tells you how to sen
 
 This is where apcore provides the "Soul" for the MCP "Body."
 
-### Real-World Integration: apcore-mcp
+### The MCP integration in APCore Kit { #real-world-integration-apcore-mcp }
 
-To demonstrate this synergy, we built **apcore-mcp**. It is a zero-intrusion adapter that scans your apcore modules and projects them as MCP tools automatically.
+The former standalone MCP adapter now ships in **APCore Kit** and exposes registered apcore modules as MCP tools. In Python, install it with `pip install 'apcore-kit[mcp]'`. To embed it in an application, import `APCoreMCP` from `apcore_kit.mcp`. The `apcore-mcp` command still starts the server. [Migrate from the standalone package](https://apcore-kit.apstack.org/migration/unified-sdk/).
 
 By using apcore as your internal standard, you get:
 
@@ -73,20 +72,26 @@ By using apcore as your internal standard, you get:
 
 LLMs are picky about JSON Schemas. OpenAI’s "Strict Mode," for example, requires `additionalProperties: false` and specific handling of optional fields.
 
-apcore-mcp includes a sophisticated **SchemaConverter**. It automatically:
+The MCP integration includes a **SchemaConverter** and an OpenAI tool converter. Together with the annotation mapper, they handle the following conversions.
 
-1.  **Inlines** `$ref` **pointers**: Ensuring the LLM gets a self-contained schema.
+1.  The schema converter can inline local `$ref` pointers when a caller needs a self-contained schema.
     
-2.  **Strict Mode Support**: For OpenAI tools, it ensures all properties are required (making optional ones nullable) to guarantee structured outputs.
+2.  The OpenAI converter prepares tool input schemas for strict mode. It marks all properties as required and makes optional properties nullable.
     
-3.  **Annotation Mapping**: It maps apcore-specific annotations like `readonly` and `destructive` to MCP `ToolAnnotations`, giving the model a "cognitive hint" about the operation's safety.
+3.  The annotation mapper exposes apcore's `readonly` and `destructive` annotations as MCP tool hints.
     
 
 * * *
 
 ## The Tool Explorer: Interactive Debugging
 
-Building AI tools shouldn't be a "blind" process. When you run apcore-mcp with the `--explorer` flag, it launches a browser-based UI.
+In the Python SDK, start the MCP server over HTTP with `--explorer` to inspect tools from a browser.
+
+```bash
+apcore-mcp --extensions-dir ./extensions --transport streamable-http --port 8000 --explorer
+```
+
+Open `http://127.0.0.1:8000/explorer/`. Add `--allow-execute` to enable test calls from the UI.
 
 The **Tool Explorer** allows you to:
 
@@ -101,10 +106,10 @@ The **Tool Explorer** allows you to:
 
 ## Conclusion: The Backbone of Your MCP Strategy
 
-By using **apcore-mcp**, you aren't just building an MCP server; you are building a standardized, AI-Perceivable workforce. You get the flexibility of MCP with the rigor and governance of the apcore standard.
+APCore Kit exposes the same module contracts over MCP that your application uses internally, with execution governed by the configured apcore policies.
 
 **Next up:** [**Bridging the Terminal Gap: Instant CLI Tools for the Agentic Era**](bridging-the-terminal-gap-instant-cli-tools-for-the-agentic-era.md) — transform any apcore module into a powerful CLI tool.
 
 * * *
 
-**GitHub**: [apstack/apcore-mcp](https://github.com/apstack/apcore-mcp) | **Docs**: [apcore-mcp.apstack.org](https://apcore-mcp.apstack.org/)
+[APCore Kit repository](https://github.com/apstack/apcore-kit) · [MCP documentation](https://apcore-kit.apstack.org/mcp/)

@@ -1,0 +1,50 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="body" x1="74" y1="380" x2="395" y2="128" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4A5C75"/>
+      <stop offset=".48" stop-color="#27354A"/>
+      <stop offset="1" stop-color="#172233"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="154" y1="321" x2="423" y2="250" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D4E3F1"/>
+      <stop offset=".55" stop-color="#F1F7FC"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <linearGradient id="light" x1="108" y1="290" x2="415" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D2E4F5" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#9BB6D2" stop-opacity=".28"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(18 22) scale(.94)">
+    <path fill="url(#body)" d="M454 235
+      C450 193 403 160 344 152 C321 139 303 108 295 74
+      C293 69 287 68 283 73 C263 96 252 122 250 152
+      C176 164 119 207 99 280 C94 296 91 312 87 324
+      C68 313 50 316 34 328 C30 331 31 336 36 338
+      C53 343 67 354 73 365 C63 380 60 397 64 413
+      C65 417 69 419 74 417 C101 403 117 382 121 354
+      C155 313 200 287 252 287 C253 317 237 347 213 370
+      C210 373 212 377 216 376 C257 367 287 338 305 303
+      C362 308 410 294 439 270 C451 260 456 248 454 235 Z"/>
+    <path fill="#A6BED6" fill-opacity=".38" d="M234 166
+      C253 159 278 164 295 178 C275 184 254 189 233 196
+      C223 186 224 172 234 166 Z"/>
+    <path fill="url(#belly)" d="M130 339
+      C160 308 202 278 258 275 C307 272 343 287 395 267
+      C419 258 435 247 446 238 C438 275 374 299 304 292
+      C233 285 178 301 130 339 Z"/>
+    <path fill="#FFFFFF" d="M351 199
+      C371 184 401 183 416 196 C420 200 418 205 412 208
+      C394 218 366 220 352 214 C345 211 345 204 351 199 Z"/>
+    <path fill="url(#light)" d="M260 151
+      C263 124 275 103 288 89 C284 109 274 130 273 149
+      C270 150 266 151 260 151 Z
+      M343 162
+      C382 167 419 190 435 215 C408 192 377 180 354 175
+      C348 174 344 170 343 162 Z
+      M116 266
+      C138 212 183 176 244 162 C202 182 155 217 125 270
+      C121 275 114 272 116 266 Z"/>
+  </g>
+</svg>

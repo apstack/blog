@@ -12,9 +12,7 @@ tags:
 - ai-agent
 - ai-agent-development
 cover: assets/images/covers/pattern-based-acl-securing-the-boundaries-of-agentic-autonomy.jpg
-description: As we move toward a world of autonomous AI Agents, the "Access Control"
-  problem undergoes a fundamental shift. In the traditional web, we worry about a
-  human user accessing another…
+description: Control module access with ordered APCore ACL rules, caller patterns, and identity conditions.
 ---
 
 # Pattern-Based ACL: Securing the Boundaries of Agentic Autonomy
@@ -59,16 +57,18 @@ To make security management easier, the apcore protocol defines two "Magic Calle
 
 By separating these, you can implement a **Zero-Trust AI Policy**:
 ```yaml
-# Only allow external callers to see 'common' tools
-- callers: ["@external"]
-  targets: ["common.*"]
-  effect: allow
-
-# Only internal orchestrators can touch the 'executor' namespace
-- callers: ["orchestrator.*"]
-  targets: ["executor.*"]
-  effect: allow
+# acl/global_acl.yaml
+default_effect: deny
+rules:
+  - callers: ["@external"]
+    targets: ["common.*"]
+    effect: allow
+  - callers: ["orchestrator.*"]
+    targets: ["executor.*"]
+    effect: allow
 ```
+
+Load this file as the executor's ACL to apply the rules. The default effect denies unmatched calls. [ACL configuration](https://apcore.apstack.org/guides/acl-configuration/).
 
 ---
 
@@ -78,27 +78,27 @@ Sometimes, a simple "Allow/Deny" based on the module ID isn't enough. apcore sup
 
 - **Role-Based**: Match based on the caller's `identity.roles` (e.g., `"finance_admin"`).
 - **Identity Type**: Differentiate between a `user`, an `agent`, and a `system` caller.
-- **Call Depth**: Prevent recursive hallucination attacks by stopping any execution chain that exceeds a certain depth (e.g., `max_call_depth: 5`).
+- **Call depth** limits when a rule can match. For example, an allow rule with `max_call_depth: 5` stops matching deeper calls. The executor's separate call-chain guard sets its overall depth limit.
 
 ---
 
 ## Audit Trails: Prove Your Autonomy
 
-Security without auditability is useless in an enterprise. Every time the apcore ACL system makes a decision, it generates a structured **AuditEntry**.
+When ACL audit delivery is enabled, ACL decisions are recorded as structured **AuditEntry** values.
 
 This entry includes:
 - **`timestamp`**: Exactly when the check happened.
 - **`decision`**: Allow or Deny.
-- **`matched_rule`**: Which specific line in your YAML policy triggered the decision.
-- **`trace_id`**: Links the security decision to the specific AI "Thought Chain."
+- **`matched_rule_index`** identifies the deciding rule in evaluation order. `matched_rule` records its description when present.
+- **`trace_id`** can correlate the decision with other records from the invocation.
 
 This ensures that if an Agent is denied access to a tool, your security team can see exactly *why* and *who* was calling.
 
 ---
 
-## Conclusion: A Secure Sandbox for Agents
+## Conclusion: Access control for module calls { #conclusion-a-secure-sandbox-for-agents }
 
-Pattern-Based ACL turns apcore into more than just a library—it turns it into a **Secure Runtime** for AI. By enforcing boundaries at the protocol level, we allow Agents to be autonomous without being dangerous.
+Pattern-based ACLs control which callers may invoke registered modules. The application still needs appropriate process and resource isolation for the code those modules execute.
 
 **Next up: [Human-in-the-Loop: The Runtime Enforcement of requires_approval](human-in-the-loop-the-runtime-enforcement-of-requiresapproval.md)**
 

@@ -1,0 +1,46 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="body" x1="169" y1="100" x2="352" y2="426" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9F68"/>
+      <stop offset=".48" stop-color="#EB5E74"/>
+      <stop offset="1" stop-color="#B83B6D"/>
+    </linearGradient>
+    <linearGradient id="light" x1="139" y1="128" x2="296" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0CC" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#FFD8C4" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(21 11) scale(.94)">
+    <path fill="url(#body)" d="M241 65
+      C255 63 265 80 274 106 C286 139 290 169 307 185
+      C325 202 355 188 390 179 C421 171 446 171 452 186
+      C458 202 433 223 407 241 C383 258 352 271 343 289
+      C333 308 352 331 369 357 C389 386 401 411 388 424
+      C374 438 347 422 322 403 C295 383 278 357 257 354
+      C237 352 220 377 194 404 C171 428 148 444 134 431
+      C120 419 132 393 144 366 C156 338 176 308 166 291
+      C157 275 128 273 97 259 C65 245 42 226 47 210
+      C52 196 76 194 106 198 C142 202 177 212 193 198
+      C208 185 207 154 215 120 C222 90 228 68 241 65 Z"/>
+
+    <path fill="url(#light)" d="M71 212
+      C107 207 153 228 190 218 C218 210 226 182 233 147
+      C236 131 239 114 245 99 C259 134 263 167 273 193
+      C280 212 290 228 308 232 C281 248 241 253 201 246
+      C160 239 116 226 71 212 Z"/>
+
+    <g fill="#FFF1DC" fill-opacity=".58">
+      <circle cx="245" cy="164" r="4.5"/>
+      <circle cx="250" cy="204" r="6.5"/>
+      <circle cx="151" cy="228" r="4.5"/>
+      <circle cx="194" cy="244" r="6"/>
+      <circle cx="344" cy="220" r="4.5"/>
+      <circle cx="307" cy="238" r="6"/>
+      <circle cx="190" cy="351" r="4.5"/>
+      <circle cx="214" cy="316" r="6"/>
+      <circle cx="334" cy="350" r="4.5"/>
+      <circle cx="305" cy="312" r="6"/>
+    </g>
+  </g>
+</svg>

@@ -7,13 +7,13 @@ authors:
 categories:
 - Surfaces & Ecosystem
 tags:
+- apcore-kit
 - cli
 - executor
 - string
 - command-line
 cover: assets/images/covers/bridging-the-terminal-gap-instant-cli-tools-for-the-agentic-era.jpg
-description: 'If you’re building AI Agents, you probably spend a lot of time in two
-  places: the LLM’s chat window and your terminal.'
+description: Run APCore modules from your terminal with the schema-driven CLI included in apcore-kit.
 ---
 
 # Bridging the Terminal Gap: Instant CLI Tools for the Agentic Era
@@ -27,13 +27,13 @@ One of the most frustrating parts of Agent development is the "Black Box" proble
 
 At **apcore**, we believe that if a module is "AI-Perceivable," it should also be "Developer-Perceivable." This is why we prioritize terminal accessibility as a first-class citizen of our ecosystem.
 
-In this post, we move from high-level vision to the terminal, showing how you can instantly transform any apcore module into a powerful CLI tool for human debugging and system interaction via **apcore-cli**.
+The former standalone CLI now ships in **APCore Kit**. It exposes registered apcore modules as terminal commands. Install it with `pip install 'apcore-kit[cli]'` in Python. The executable is still named `apcore-cli`, and Python integration code imports from `apcore_kit.cli`. [Migrate from the standalone package](https://apcore-kit.apstack.org/migration/unified-sdk/).
 
 * * *
 
 ## Convention-over-Configuration (§5.14)
 
-The "Zero Import" way to build CLI tools is one of the most powerful features of apcore-cli. By using the `ConventionScanner` from the **apcore-toolkit**, apcore-cli can turn a directory of plain Python files into a professional terminal application.
+In Python, the Kit's `ConventionScanner` can derive module metadata from a directory of plain functions.
 
 No base classes. No decorators. No imports from apcore. Just functions with PEP 484 type hints.
 
@@ -44,14 +44,13 @@ def deploy(env: str, tag: str = "latest") -> dict:
     return {"status": "deployed", "env": env}
 ```
 
-By dropping this file into a `commands/` directory, apcore-cli automatically:
+The scanner infers schemas from the type hints and uses the docstring as the description. This example produces module metadata for `deploy.deploy`.
 
-*   Infers the `input_schema` and `output_schema` from the type hints.
-    
-*   Generates the CLI command: `apcore-cli deploy deploy --env prod`.
-    
-*   Provides the `--help` text from the function's docstring.
-    
+```python
+from apcore_kit.toolkit.convention_scanner import ConventionScanner
+
+modules = ConventionScanner().scan("./commands")
+```
 
 * * *
 
@@ -80,15 +79,15 @@ Because every apcore module **must** have an `input_schema`, the CLI doesn't gue
 
 ## STDIN Piping (The Unix Way)
 
-A module in apcore is a universal unit of functionality. By exposing your modules via a CLI, you gain the power of Unix pipes. You can pipe JSON input directly into a module, and CLI flags will override specific keys:
+You can pipe JSON input directly into a registered module. CLI flags override matching keys. To try the following commands, use the example extensions from the [CLI quickstart](https://apcore-kit.apstack.org/cli/getting-started/#quick-start-with-example-modules).
 
 ```bash
 # Pipe JSON input and override a parameter
-echo '{"a": 100, "b": 200}' | apcore-cli math.add --input - --a 999
+echo '{"a": 100, "b": 200}' | apcore-cli math add --input - --a 999
 # {"sum": 1199}
 
 # Chain with other tools
-apcore-cli sysutil.info | jq '.os, .hostname'
+apcore-cli sysutil info | jq '.os, .hostname'
 ```
 
 * * *
@@ -105,8 +104,8 @@ This makes apcore-cli the perfect tool for developers to debug their Agent's ski
 
 Reliable AI systems are built by developers who can "see" what their Agents are doing. **apcore-cli** bridges the gap between the terminal and the LLM, giving you a shared interface to inspect, test, and control your AI-Perceivable modules.
 
-**Next up:** [**The Agent Workforce: Enabling Autonomous Agent-to-Agent Collaboration**](https://blog.apstack.org/the-agent-workforce-enabling-autonomous-agent-to-agent-collaboration/) — how Agents discover and collaborate with each other.
+**Next up** · [The Agent Workforce: Enabling Autonomous Agent-to-Agent Collaboration](the-agent-workforce-enabling-autonomous-agent-to-agent-collaboration.md)
 
 * * *
 
-**GitHub**: [apstack/apcore-cli](https://github.com/apstack/apcore-cli) | **Docs**: [apcore-cli.apstack.org](https://apcore-cli.apstack.org/)
+[APCore Kit repository](https://github.com/apstack/apcore-kit) · [CLI documentation](https://apcore-kit.apstack.org/cli/)

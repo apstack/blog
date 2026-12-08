@@ -687,6 +687,7 @@ body {
 /* ---------- Blog Listing Grid & Ocean Post Cards ---------- */
 .ap-blog-listing {
   width: 100%;
+  scroll-margin-top: var(--header-height);
 }
 
 .ap-blog-listing-inner {

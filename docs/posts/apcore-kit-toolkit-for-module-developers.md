@@ -1,5 +1,5 @@
 ---
-title: 'apcore-toolkit: The Utility Backbone for Module Developers'
+title: 'APCore Kit Toolkit for Module Developers'
 date: 2026-04-01
 slug: apcore-toolkit-the-utility-backbone-for-module-developers
 authors:
@@ -7,6 +7,7 @@ authors:
 categories:
 - Surfaces & Ecosystem
 tags:
+- apcore-kit
 - ai-tool
 - toolkit
 - utility
@@ -15,13 +16,11 @@ tags:
 - scanner-class
 - scanner-function
 - discovery
-cover: assets/images/covers/apcore-toolkit-the-utility-backbone-for-module-developers.jpg
-description: In our previous articles, we’ve looked at the massive ecosystem of adapters
-  (MCP, A2A, CLI) and the rigorous 11-step execution engine. But as an ecosystem grows,
-  a new problem emerges:…
+cover: assets/images/covers/apcore-kit-toolkit-for-module-developers.jpg
+description: Scan and normalize module metadata with the Toolkit bundled in apcore-kit.
 ---
 
-# apcore-toolkit: The Utility Backbone for Module Developers
+# APCore Kit Toolkit for Module Developers { #apcore-toolkit-the-utility-backbone-for-module-developers }
 
 In our previous articles, we’ve looked at the massive ecosystem of adapters (MCP, A2A, CLI) and the rigorous 11-step execution engine. But as an ecosystem grows, a new problem emerges: **Maintenance.**
 
@@ -30,7 +29,7 @@ In our previous articles, we’ve looked at the massive ecosystem of adapters (M
 
 Every web framework—Django, Flask, FastAPI, NestJS—needs its own apcore adapter. If each of these adapters were built from scratch, the ecosystem would quickly become a fragmented mess of duplicated logic and inconsistent behavior.
 
-At **apcore**, we solve this with the **apcore-toolkit**. It is the shared DNA that powers every scanner and writer in our universe. In this post, we look at the utility backbone that makes building for apcore a seamless experience.
+The **Toolkit** in APCore Kit gives framework adapters a shared set of scanners and writers. The former `apcore-toolkit` package now ships in `apcore-kit`, alongside MCP, A2A, and CLI, across Python, TypeScript, and Rust. In Python, `pip install apcore-kit` includes Toolkit, and Toolkit imports use `apcore_kit.toolkit`. The equivalent paths are `apcore-kit/toolkit` in TypeScript and `apcore_kit::toolkit` in Rust. [Migrate from the standalone packages](https://apcore-kit.apstack.org/migration/unified-sdk/).
 
 ---
 
@@ -38,18 +37,15 @@ At **apcore**, we solve this with the **apcore-toolkit**. It is the shared DNA t
 
 The core challenge of an apcore adapter is "Perception"—how do you scan an existing codebase and extract its metadata?
 
-The `apcore-toolkit` provides a framework-agnostic **BaseScanner**. This class handles the "dirty work" of:
-- **Filtering & Deduplication**: Ensuring you don't register the same module twice.
-- **Path Resolution**: Mapping complex file structures to Canonical IDs.
-- **Schema Extraction**: Merging OpenAPI query, path, and request body parameters into a single, unified JSON Schema.
+Toolkit provides a framework-agnostic **BaseScanner** with shared utilities for filtering and deduplicating modules. Individual scanners add source-specific behavior. `ConventionScanner` derives canonical IDs from Python file paths and function names. `OpenAPIScanner` combines path, query, and request-body input into a JSON Schema.
 
-By using the toolkit, building a new framework adapter moves from a "one-month task" to a "one-day task."
+Adapter authors can reuse those shared utilities while implementing discovery for their framework.
 
 ---
 
 ## Convention Module Discovery (§5.14)
 
-One of the "magic" features of the toolkit is the **ConventionScanner**. This is what powers the "Zero Import" way to build modules.
+The Python Toolkit's **ConventionScanner** supports writing modules as plain functions. Import it with `from apcore_kit.toolkit.convention_scanner import ConventionScanner`.
 
 It scans a directory of plain Python files and uses **PEP 484 Type Hints** to infer the AI-Perceivable contract.
 - A function `def deploy(env: str)` automatically generates a schema with an `env` string property.
@@ -72,23 +68,16 @@ The toolkit implements a sparse "Display Overlay" logic. It can read a `.binding
 
 ## AIEnhancer: The Lazy Developer’s Best Friend
 
-Perhaps the most forward-looking component of the toolkit is the **AIEnhancer**. 
-
-We know that legacy code is often poorly documented. Parameters are named `data` or `arg1`, and descriptions are missing. The AIEnhancer uses Small Language Models (SLMs) to:
-1. Read your source code.
-2. Infer the *intent* of the parameters.
-3. Generate high-quality, AI-ready descriptions and examples.
-
-It transforms "Silent Code" into "AI-Perceivable Skills" automatically.
+Legacy code often has missing descriptions and parameter names like `data` or `arg1`. The Toolkit's opt-in **AIEnhancer** can use a model to propose descriptions and input examples after static scanning. [AI enhancement documentation](https://apcore-kit.apstack.org/toolkit/ai-enhancement/).
 
 ---
 
 ## Conclusion: Velocity Through Standardization
 
-The `apcore-toolkit` is the silent engine that powers the ecosystem's velocity. By standardizing the "how" of scanning and writing, it ensures that every implementation—whether it’s for a Python CLI or a Rust microservice—behaves with identical rigor.
+Toolkit gives APCore Kit's CLI, MCP, and A2A integrations a shared way to describe discovered capabilities. Framework adapters can reuse the same scanning, binding, and display metadata conventions.
 
 **Next up: [The Polyglot AI: Achieving SDK Parity across Python, TypeScript, and Rust](the-polyglot-ai-achieving-sdk-parity-across-python-typescript-and-rust.md)**
 
 ---
 
-**GitHub**: [apstack/apcore-toolkit](https://github.com/apstack/apcore-toolkit) | **Docs**: [apcore-toolkit.apstack.org](https://apcore-toolkit.apstack.org/)
+[APCore Kit repository](https://github.com/apstack/apcore-kit) · [Toolkit documentation](https://apcore-kit.apstack.org/toolkit/)

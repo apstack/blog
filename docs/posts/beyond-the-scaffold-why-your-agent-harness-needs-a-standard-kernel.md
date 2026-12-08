@@ -14,9 +14,7 @@ tags:
 - harness
 - agent-harness
 cover: assets/images/covers/beyond-the-scaffold-why-your-agent-harness-needs-a-standard-kernel.jpg
-description: 'By now, every developer building with Large Language Models (LLMs) has
-  realized a hard truth: a raw LLM is just a token predictor. To transform it into
-  a reliable, autonomous Agent…'
+description: How APCore, CallPact, and FlowVane support capability contracts, governed execution, and durable workflows.
 ---
 
 # Beyond the Scaffold: Why Your Agent Harness Needs a Standard Kernel
@@ -81,9 +79,9 @@ Let’s see how apcore standardizes the 8 duties of the harness:
     
 *   **Self-Healing Feedback**: Instead of generic error messages, apcore uses `ai_guidance` (Article #26)—structured feedback that tells the AI exactly how to fix its own execution mistakes.
     
-*   **Durable Orchestration**: **apflow** (Article #27) provides the middleware for durable execution, ensuring that state is persisted and tasks are resilient to infrastructure failure.
+*   **Durable orchestration** persists workflow state and keeps a record of each Run. [FlowVane overview](flowvane-orchestration-that-ai-agents-can-discover-invoke-and-operate.md)
     
-*   **Secured Environments**: **apexe** (Article #24) transforms legacy CLI tools into sandboxed workspaces, allowing Agents to use real system tools without risking the host.
+*   **Governed tool execution** applies configured access rules and approval checks to calls made through CallPact, with audit records for review. [CallPact overview](callpact-run-your-tools-enforce-your-rules.md)
     
 
 * * *
@@ -119,4 +117,4 @@ The era of "building a custom harness" is coming to an end. To scale the next ge
 
 *This is Article #32 of the* ***Building the AI-Perceivable World*** *series. Join us in standardizing the future of autonomy.*
 
-**GitHub**: [aiperceivable/apcore](https://github.com/aiperceivable/apcore)
+[APCore repository](https://github.com/apstack/apcore)

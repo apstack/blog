@@ -16,9 +16,7 @@ tags:
 - ai-agent-development
 - ai-perceivable
 cover: assets/images/covers/why-your-ai-agent-keeps-calling-the-wrong-tool-and-how-to-fix-it.jpg
-description: 'It’s Friday afternoon. You’ve just deployed a sophisticated AI Agent
-  with a suite of 50 enterprise tools. Five minutes later, the logs show a disaster:
-  the Agent was supposed to…'
+description: Give AI agents clearer tool choices with descriptive metadata, typed schemas, and actionable validation errors.
 ---
 
 # Why Your AI Agent Keeps Calling the Wrong Tool (and How to Fix It)

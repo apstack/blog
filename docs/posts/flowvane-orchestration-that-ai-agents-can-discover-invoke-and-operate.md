@@ -1,5 +1,5 @@
 ---
-title: 'APFlow: Orchestration That AI Agents Can Discover, Invoke, and Operate'
+title: 'FlowVane: Orchestration That AI Agents Can Discover, Invoke, and Operate'
 date: 2026-10-25
 slug: apflow-orchestration-that-ai-agents-can-discover-invoke-and-operate
 authors:
@@ -7,6 +7,7 @@ authors:
 categories:
 - Surfaces & Ecosystem
 tags:
+- flowvane
 - workflow
 - ai-agents
 - ai-workflow
@@ -14,15 +15,15 @@ tags:
 - cost-governance
 - orchestration
 - distributed-orchestration
-cover: assets/images/covers/apflow-orchestration-that-ai-agents-can-discover-invoke-and-operate.jpg
-description: 'A closer look at APFlow''s architecture: durable Runs, explicit recovery,
+cover: assets/images/covers/flowvane-orchestration-that-ai-agents-can-discover-invoke-and-operate.jpg
+description: 'A closer look at FlowVane''s architecture: durable Runs, explicit recovery,
   shared token budgets, and a common capability contract across MCP, A2A, REST, and
   CLI.'
 ---
 
-# APFlow: Orchestration That AI Agents Can Discover, Invoke, and Operate
+# FlowVane: Orchestration That AI Agents Can Discover, Invoke, and Operate { #apflow-orchestration-that-ai-agents-can-discover-invoke-and-operate }
 
-A closer look at APFlow's architecture: durable Runs, explicit recovery, shared token budgets, and a common capability contract across MCP, A2A, REST, and CLI.
+A closer look at FlowVane's architecture: durable Runs, explicit recovery, shared token budgets, and a common capability contract across MCP, A2A, REST, and CLI.
 
 <!-- more -->
 
@@ -31,17 +32,19 @@ Consider a research workflow that gathers information from two services, produce
 
 What happens if the client disconnects after submitting the workflow? Which successful results can be reused after a failure? Did a timed-out external request actually complete? How much did all the attempts consume?
 
-APFlow brings those questions into the orchestration model.
+FlowVane brings those questions into the orchestration model.
 
-APFlow is an open-source Python engine for **AI-Perceivable Distributed Orchestration**. It coordinates tasks and exposes orchestration capabilities through structured contracts that agents, applications, and people can use.
+FlowVane is an open-source Python engine for **AI-Perceivable Distributed Orchestration**. It coordinates tasks and exposes orchestration capabilities through structured contracts that agents, applications, and people can use.
 
-APFlow puts this approach into practice through durable submission, immutable Run history, selective recovery, and invocation-level usage accounting.
+FlowVane puts this approach into practice through durable submission, immutable Run history, selective recovery, and invocation-level usage accounting.
+
+The project was previously named APFlow. Use `flowvane` for new CLI commands and Python imports. When upgrading Python code, change submodule imports such as `apflow.app` to `flowvane.app`. The old `apflow` command and top-level imports remain available for compatibility. [Installation and upgrade instructions](https://flowvane.apstack.org/getting-started/installation/).
 
 ## Give agents an operational contract
 
 An agent needs a useful description of a capability, its accepted inputs, its outputs, and the rules governing its invocation.
 
-APFlow embeds the apcore module standard to describe and expose those capabilities. Registered modules can be presented through MCP tools, A2A skills, REST endpoints, and CLI commands. Discovery and invocation remain subject to the deployment's authorization and approval policies.
+FlowVane uses Core and the integrations from APCore Kit to describe and expose those capabilities. Registered modules can be presented through MCP tools, A2A skills, REST endpoints, and CLI commands. Discovery and invocation remain subject to the deployment's authorization and approval policies.
 
 That gives different callers a common operational vocabulary. An agent can submit work through MCP. A service can inspect it through HTTP. An operator can investigate a Run through the CLI.
 
@@ -52,7 +55,7 @@ Authenticated service boundaries use verified identity, task ownership, and exec
 For local exploration, the unified server exposes REST, A2A, and MCP in one process:
 
 ```bash
-apflow serve --all
+flowvane serve --all
 ```
 
 Its default port is 8000, with REST discovery under `/modules`, HTTP documentation at `/docs`, A2A under `/a2a`, and MCP under `/mcp`.
@@ -63,20 +66,20 @@ A workflow often has both a business structure and an execution order.
 
 The research project might contain a collection stage, an analysis stage, and a delivery stage. Within collection, independent requests can run concurrently. Analysis waits for their results.
 
-APFlow represents these relationships separately:
+FlowVane represents these relationships separately:
 
 - `parent_id` defines the structure tree used for organization, workflow reuse, and progress aggregation.
 - `dependencies` defines the execution DAG used for ordering, parallel scheduling, and result injection.
 
 This separation lets a task belong to a business group while depending on work elsewhere in the tree. A parent-child relationship alone does not impose execution order.
 
-APFlow also supports five creation and reuse modes: Create, Link, Copy, Archive, and Mixed. Teams can build new definitions, reference completed work, make editable clones, freeze completed workflows, or combine copied and linked portions.
+FlowVane also supports five creation and reuse modes: Create, Link, Copy, Archive, and Mixed. Teams can build new definitions, reference completed work, make editable clones, freeze completed workflows, or combine copied and linked portions.
 
 ## Make acceptance durable
 
 For background work, submission needs a clear meaning.
 
-APFlow separates definition creation, durable acceptance, and observation. A caller can create a task tree with an idempotency key, recover its creation receipt if the response is lost, and submit the structural root for background execution.
+FlowVane separates definition creation, durable acceptance, and observation. A caller can create a task tree with an idempotency key, recover its creation receipt if the response is lost, and submit the structural root for background execution.
 
 The acceptance record persists before the submission call returns. A dispatcher then executes accepted work. REST and unified servers run that dispatcher during their application lifespan; standalone MCP, A2A, and CLI deployments need a dispatcher connected to the same database.
 
@@ -88,7 +91,7 @@ That distinction matters when a browser closes or an agent loses its connection.
 
 Once accepted, a Run's graph definition and completed result snapshots are frozen. A terminal Run remains a record of what happened.
 
-For recovery, `run.retry` creates a new Run with new task IDs and explicit lineage to its source. Confirmed completed results can be reused as frozen local snapshots. Optional retry selections determine the starting scope, and APFlow includes affected downstream tasks, required dependencies, and structural ancestors.
+For recovery, `run.retry` creates a new Run with new task IDs and explicit lineage to its source. Confirmed completed results can be reused as frozen local snapshots. Optional retry selections determine the starting scope, and FlowVane includes affected downstream tasks, required dependencies, and structural ancestors.
 
 The new root must then be submitted or executed explicitly.
 
@@ -98,13 +101,13 @@ Remote side effects require additional care. A lost response does not establish 
 
 ## Account for attempts, including uncertainty
 
-APFlow records physical invocations and immutable usage events. Reported consumption from failed attempts remains part of the accounting history.
+FlowVane records physical invocations and immutable usage events. Reported consumption from failed attempts remains part of the accounting history.
 
 Shared token scopes add admission control across participating tasks. Before an invocation starts, the ledger considers spent tokens, existing reservations, unknown liabilities, and the requested reservation. Every retry needs its own reservation.
 
 This contract depends on a trusted executor declaring and enforcing a token bound across its provider calls. A scope must be bound to its member tasks. Creating a budget account alone does not govern every operation in the application.
 
-When usage is missing, APFlow retains the outstanding liability until it can be reconciled with evidence. That preserves the distinction between a confirmed zero and an unknown amount.
+When usage is missing, FlowVane retains the outstanding liability until it can be reconciled with evidence. That preserves the distinction between a confirmed zero and an unknown amount.
 
 Applications can consume usage events with acknowledgement and deduplication. Pricing, credits, refunds, and wallets remain application responsibilities.
 
@@ -118,7 +121,7 @@ These are example evaluation scenarios. Their business value depends on the inte
 
 ## Start small, choose the deployment you need
 
-APFlow supports SQLite for local operation and PostgreSQL for distributed workers, with leader election, task leasing, and worker management. Its scheduler creates fresh instances for recurring executions, keeping their outcomes separate.
+FlowVane supports SQLite for local operation and PostgreSQL for distributed workers, with leader election, task leasing, and worker management. Its scheduler creates fresh instances for recurring executions, keeping their outcomes separate.
 
 Executors can contain ordinary business logic, HTTP calls, or integrations with an existing agent system. A function decorator provides a small entry point for custom Python capabilities.
 
@@ -126,4 +129,4 @@ The project remains classified as Alpha. Evaluate its contracts against a repres
 
 Start with a workflow you can inspect end to end: create it, submit it, observe it, induce a failure, and examine the resulting Run and usage history.
 
-Explore the [APFlow repository](https://github.com/apstack/apflow), the [documentation](https://apflow.apstack.org/), and the current [submission and recovery guide](https://github.com/apstack/apflow/blob/main/docs/features/rest-api.md#durable-submission-and-recovery). Try one representative workflow, share what you learn in an issue, and star the repository to follow its development.
+[FlowVane repository](https://github.com/apstack/flowvane) · [Documentation](https://flowvane.apstack.org/) · [Submission and recovery guide](https://flowvane.apstack.org/features/rest-api/#durable-submission-and-recovery)

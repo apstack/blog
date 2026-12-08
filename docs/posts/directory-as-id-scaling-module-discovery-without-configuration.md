@@ -14,9 +14,7 @@ tags:
 - ai-rule
 - ai-agent-development
 cover: assets/images/covers/directory-as-id-scaling-module-discovery-without-configuration.jpg
-description: In a previous post, we explored the vision of an "AI-Perceivable" world.
-  Now, it’s time to go under the hood. The first technical pillar of the apcore protocol
-  is a deceptively simple…
+description: Derive canonical module IDs from valid paths and see how CallPact names CLI capabilities.
 ---
 
 # Directory-as-ID: Scaling Module Discovery Without Configuration
@@ -51,20 +49,18 @@ AI Agents are highly sensitive to names. By using a hierarchical, directory-base
 
 * * *
 
-## Case Study: Zero-Config in `apexe`
+<span id="apexe-ai-fying-the-cli-universe" tabindex="-1"></span>
 
-The power of Directory-as-ID is best seen in real-world products like **apexe**.
+## Module IDs in CallPact { #case-study-zero-config-in-apexe }
 
-### apexe: AI-fying the CLI Universe
-
-**apexe** is a tool that scans existing CLIs (like `git` or `docker`) and wraps them into apcore modules. When you run `apexe scan git`, it generates a hierarchy of modules under your `~/.apexe/modules/` directory.
+**CallPact** wraps existing CLIs as apcore modules. It applies a similar naming convention to the tool's command hierarchy. For example, `callpact scan git` writes binding files under `~/.callpact/bindings/` on a fresh installation. The binding's module IDs reflect the command path.
 
 *   `git commit` becomes `cli.git.commit`
     
 *   `git push` becomes `cli.git.push`
     
 
-Because of Directory-as-ID, apexe doesn't need to manage a database of IDs. It simply writes the files to the right folders, and the apcore Registry "perceives" the entire CLI command tree instantly. This enables **Dynamic Skill Discovery**: if you install a new CLI tool and scan it, your Agent can perceive it immediately without a single server restart.
+The command path gives callers a predictable ID to use when discovering a module or configuring an access rule. [CallPact overview](callpact-run-your-tools-enforce-your-rules.md).
 
 * * *
 
@@ -72,14 +68,7 @@ Because of Directory-as-ID, apexe doesn't need to manage a database of IDs. It s
 
 A core challenge of a language-agnostic standard is that different languages have different naming conventions. Python likes `snake_case`, while TypeScript prefers `camelCase`.
 
-The apcore protocol defines strict **ID Normalization Rules**:
-
-*   **Normalization**: All IDs are converted to a "Canonical" form (lowercase, snake\_case) for the Registry.
-    
-*   **Language Mapping**: Each SDK (Python, TS, Rust) handles the translation between the Canonical ID and the local file name (e.g., `SendEmail.ts` maps to `send_email`).
-    
-
-This ensures that even in a polyglot enterprise, the AI Agent sees a single, consistent address space.
+Directory-based discovery requires each path segment to start with a lowercase ASCII letter and contain only lowercase ASCII letters, digits, or underscores. Name a file `send_email.ts` to derive the segment `send_email`. Programmatically registered modules can supply their canonical IDs explicitly. [Naming specification](https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md#21-directory-as-id-core-rule).
 
 * * *
 

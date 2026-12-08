@@ -7,4 +7,4 @@ hide:
 
 # apstack Blog
 
-Engineering deep dives, design principles, and updates on **apcore**, **apexe**, **apflow**, and the AI-Perceivable software stack.
+Engineering deep dives, design principles, and updates on **apcore**, **apcore-kit**, **CallPact**, **FlowVane**, and the AI-Perceivable software stack.

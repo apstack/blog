@@ -32,11 +32,7 @@ In this post, the conclusion of our **Engine** volume, we explore how **apcore**
 
 In traditional distributed tracing, a "Span" represents a single unit of work—like an HTTP request or a database query. In apcore, we introduce the **Thought Span**.
 
-Every time the `Executor.call()` method is triggered, apcore automatically wraps the execution in an OpenTelemetry span. This span isn't just a timer; it’s a rich container of AI-specific metadata:
-- **Input/Output Data**: What did the AI send, and what did the module return? (Sensitive data is automatically redacted).
-- **ACL Decisions**: Which rule allowed or denied this call?
-- **Approval Events**: Did a human intervene? How long did the Agent wait?
-- **AI Guidance**: If an error occurred, what self-healing instructions were sent back to the model?
+When tracing is enabled and the call reaches the tracing middleware, APCore creates a span for module execution. The span records the module ID, caller ID, duration, outcome, and an error code on failure. Export depends on the configured sampler and exporter. ACL audit records, approval events, and application payload logging are separate signals. Configure redaction for any application data you choose to collect. [Observability reference](https://apcore.apstack.org/features/observability/).
 
 ---
 
@@ -46,7 +42,7 @@ One of the most powerful features of apcore is its ability to propagate the `tra
 
 Imagine a user makes a request to your web frontend. That request enters a `fastapi-apcore` adapter, triggers an Orchestrator Agent, which then calls a tool module, which finally queries a PostgreSQL database.
 
-Because apcore is **W3C Trace-Context compatible**, the same `trace_id` is carried through the entire journey. When you open a tool like **Jaeger**, **Grafana Tempo**, or **Honeycomb**, you don't just see system logs. You see the entire "Thought Chain" of the AI connected to the actual system performance.
+APCore supports W3C Trace Context. When each network boundary propagates `traceparent` and the participating services export compatible spans, a backend such as Jaeger or Grafana Tempo can show the calls in a single trace. The trace records observed calls and timing.
 
 ---
 
@@ -56,23 +52,31 @@ Tracing tells you the *Why*; Metrics tell you the *How Much*. apcore exposes Pro
 
 1.  **Execution Count**: Which tools are the AI's "favorites"? (Useful for optimizing frequently used paths).
 2.  **Latency by Module**: Is the AI's reasoning being slowed down by a specific legacy API?
-3.  **Hallucination Rate (Error Rate)**: How often does the AI send malformed inputs to a specific module? A high schema validation error rate is a signal that your module's `description` or `documentation` needs improvement.
+3.  **Validation failures** can reveal a mismatch between what callers send and what the module accepts. Use the error details to investigate the cause.
 
 ---
 
 ## Implementation: One-Line Observability
 
-Enabling this deep insight doesn't require complex boilerplate. In most apcore SDKs, it’s a matter of registering the `TracingMiddleware`:
+Register `TracingMiddleware` on the Python executor with an exporter. This example writes a span to standard output.
 
 ```python
-from apcore import Executor
-from apcore.observability.tracing import TracingMiddleware
+from apcore import APCore
+from apcore.observability.tracing import StdoutExporter, TracingMiddleware
 
-executor = Executor(registry)
-executor.add_middleware(TracingMiddleware()) # Now everything is traceable
+client = APCore()
+client.executor.use(TracingMiddleware(exporter=StdoutExporter()))
+
+
+@client.module(id="demo.greet", description="Return a greeting.")
+def greet(name: str) -> dict:
+    return {"message": f"Hello, {name}"}
+
+
+client.call("demo.greet", {"name": "Ada"})
 ```
 
-By standardizing observability at the protocol level, we ensure that every implementation—whether in Python, Rust, or TS—contributes to the same global visibility.
+For OpenTelemetry export, enable tracing and configure the OTLP exporter and collector endpoint for your SDK. [Observability cookbook](https://apcore.apstack.org/guides/cookbook-observability/).
 
 ---
 
@@ -91,7 +95,7 @@ We have now deconstructed the core of apcore:
 - We secured the system with **Pattern-Based ACL** and **Approval Gates**.
 - And finally, we made it all visible with **OpenTelemetry**.
 
-**Next up: [apcore-toolkit: The Utility Backbone for Module Developers](apcore-toolkit-the-utility-backbone-for-module-developers.md)**
+**Next up** · [APCore Kit Toolkit for Module Developers](apcore-kit-toolkit-for-module-developers.md)
 
 ---
 

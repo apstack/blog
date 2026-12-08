@@ -46,13 +46,27 @@ At **apcore**, we implement HITL at **Step 5** of our 11-step pipeline. Before t
 Marking a module as "High Stakes" is a single-line operation in apcore:
 
 ```python
-@module(id="ops.deploy", description="Deploy to production.")
-@annotations(requires_approval=True, destructive=True)
-def deploy(env: str):
-    # Logic...
+from apcore import APCore, ApprovalDeniedError
+
+client = APCore()
+
+
+@client.module(
+    id="ops.deploy",
+    description="Simulate a deployment request.",
+    annotations={"requires_approval": True, "destructive": True},
+)
+def deploy(env: str) -> dict:
+    return {"environment": env, "status": "simulated"}
+
+
+try:
+    client.call("ops.deploy", {"env": "staging"})
+except ApprovalDeniedError as error:
+    print(f"Blocked without an approval handler: {error.code}")
 ```
 
-When this module is invoked, the apcore Executor doesn't run the code. Instead, it halts and triggers an **ApprovalHandler**.
+The standard strategy evaluates approval before calling `deploy`. Under the default policy, the example raises `ApprovalDeniedError` because no handler is configured. With a handler, the call follows its decision. [Approval system reference](https://apcore.apstack.org/features/approval-system/).
 
 ---
 
@@ -61,14 +75,14 @@ When this module is invoked, the apcore Executor doesn't run the code. Instead, 
 The beauty of apcore is that the "Human" doesn't have to be in any specific UI. Because apcore is a protocol, the approval request is projected onto whichever **Surface** the caller is using:
 
 ### 1. The CLI Surface
-If you are running a module via `apcore-cli`, the terminal will pause and ask:
+The `apcore-cli` command from APCore Kit prompts for confirmation in an interactive terminal:
 `Module 'ops.deploy' requires approval. Proceed? [y/N]`
 
 ### 2. The MCP Surface
-If Claude is calling your tool via MCP, apcore-mcp uses the protocol's **Elicitation** feature. A confirmation dialog appears directly in the Claude or Cursor interface, allowing the user to click "Approve" before the AI continues.
+APCore Kit's MCP integration can use **Elicitation** when the server enables interactive approval and the client supports it. The client can then ask the person to approve or deny the tool call. [MCP approval handler](https://apcore-kit.apstack.org/mcp/features/approval-handler/).
 
 ### 3. The Agent-to-Agent (A2A) Surface
-In an A2A workflow, the "Provider Agent" sends an `input-required` status back to the "Consumer Agent." The Consumer Agent then knows it must pause its task and ask its own human user for permission.
+In the Python A2A integration, a pending Core approval maps to `TASK_STATE_INPUT_REQUIRED`. Completing the approval requires a separately configured workflow. [APCore Kit migration and protocol notes](https://apcore-kit.apstack.org/migration/unified-sdk/#protocol-sdk-versions).
 
 ---
 
@@ -76,9 +90,8 @@ In an A2A workflow, the "Provider Agent" sends an `input-required` status back t
 
 There are scenarios where you *want* to bypass the gate—for example, during automated CI/CD runs or when a highly trusted system administrator is using the CLI.
 
-apcore allows this via the **Trusted Context**:
-- **CLI**: The `-y` or `--yes` flag tells the handler to auto-approve.
-- **Identity**: You can configure your registry to auto-approve calls from specific `identity.types` (e.g., `"system"`) while requiring them for `"user"` or `"agent"`.
+- The CLI supports `-y` or `--yes` to auto-approve the command's interactive prompt.
+- An application can use a `CallbackApprovalHandler` to make approval decisions from trusted, verified identity information. Configure the handler on the executor. [Approval handlers](https://apcore.apstack.org/features/approval-system/).
 
 ---
 
