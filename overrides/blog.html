@@ -12,7 +12,7 @@
       </div>
       {% if pagination %}
         {% block pagination %}
-          <nav class="ap-pagination" aria-label="Pagination">
+          <nav class="ap-pagination" aria-label="{{ i18n.pagination_aria }}">
             {% include "partials/pagination.html" %}
           </nav>
         {% endblock %}

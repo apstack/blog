@@ -52,6 +52,7 @@ plugins:
         - tags
 
 hooks:
+  - hooks/i18n.py
   - hooks/rss.py
 
 markdown_extensions:
@@ -80,6 +81,8 @@ extra_javascript:
   - assets/javascripts/apstack-nav.js
 
 extra:
+  # Locale of this build; see hooks/i18n.py and mkdocs.zh.yml.
+  locale: en
   generator: false
   homepage: https://blog.apstack.org/
   website_url: https://apstack.org

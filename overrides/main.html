@@ -10,7 +10,12 @@
   {% set og_title = (page.meta.title if page and page.meta and page.meta.title else (page.title if page and page.title else config.site_name)) %}
   {% set og_desc = (page.meta.description if page and page.meta and page.meta.description else config.site_description) %}
   {% set og_img = (config.site_url ~ page.meta.cover) if (page and page.meta and page.meta.cover) else (config.site_url ~ 'assets/og-image.png') %}
-  <meta property="og:site_name" content="apstack Blog">
+  <meta property="og:site_name" content="{{ i18n.og_site_name }}">
+  <meta property="og:locale" content="{{ og_locale }}">
+  <meta property="og:locale:alternate" content="{{ og_locale_alternate }}">
+  {% for alt in hreflang_links %}
+  <link rel="alternate" hreflang="{{ alt.hreflang }}" href="{{ alt.url }}">
+  {% endfor %}
   <meta property="og:type" content="{{ 'article' if (page and page.meta and page.meta.date) else 'website' }}">
   <meta property="og:title" content="{{ og_title | e }}">
   <meta property="og:description" content="{{ og_desc | e }}">
@@ -79,31 +84,31 @@
         <div class="ap-hero-kicker">
           <span class="ap-eyebrow">
             <span class="ap-eyebrow-dot" aria-hidden="true"></span>
-            apstack · Engineering Blog
+            {{ i18n.hero_kicker }}
           </span>
-          <a href="{{ 'feed_rss_created.xml' | url }}" class="ap-rss-pill" title="Subscribe via RSS">
+          <a href="{{ 'feed_rss_created.xml' | url }}" class="ap-rss-pill" title="{{ i18n.rss_title }}">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/>
             </svg>
-            RSS Feed
+            {{ i18n.rss }}
           </a>
         </div>
         {% if page.url and page.url.startswith('category/') %}
-          <h1 class="ap-blog-hero-title">Category: <span>{{ page.title }}</span></h1>
-          <p class="ap-blog-hero-desc">Articles in <strong>{{ page.title }}</strong> from the AI-Perceivable Stack engineering team.</p>
+          <h1 class="ap-blog-hero-title">{{ i18n.hero_category_title }} <span>{{ page.title }}</span></h1>
+          <p class="ap-blog-hero-desc">{{ i18n.hero_category_desc_lead }}<strong>{{ page.title }}</strong>{{ i18n.hero_category_desc_tail }}</p>
         {% elif page.url and page.url.startswith('archive/') %}
-          <h1 class="ap-blog-hero-title">Archive: <span>{{ page.title }}</span></h1>
-          <p class="ap-blog-hero-desc">Published articles from <strong>{{ page.title }}</strong> across the apstack ecosystem.</p>
+          <h1 class="ap-blog-hero-title">{{ i18n.hero_archive_title }} <span>{{ page.title }}</span></h1>
+          <p class="ap-blog-hero-desc">{{ i18n.hero_archive_desc_lead }}<strong>{{ page.title }}</strong>{{ i18n.hero_archive_desc_tail }}</p>
         {% else %}
-          <h1 class="ap-blog-hero-title">Engineering the <span>AI-Perceivable Stack.</span></h1>
-          <p class="ap-blog-hero-desc">Architecture deep dives, protocol design, and engineering notes on <strong>apcore</strong>, <strong>apcore-kit</strong>, <strong>CallPact</strong>, <strong>FlowVane</strong>, and governed agent execution.</p>
+          <h1 class="ap-blog-hero-title">{{ i18n.hero_home_lead }}<span>{{ i18n.hero_home_span }}</span></h1>
+          <p class="ap-blog-hero-desc">{{ i18n.hero_home_desc | safe }}</p>
         {% endif %}
-        <nav class="ap-category-bar" aria-label="Blog topics">
-          <a href="{{ '' | url }}" class="ap-cat-pill{% if page.is_homepage %} is-active{% endif %}">All Posts</a>
-          <a href="{{ 'category/manifesto--vision/' | url }}" class="ap-cat-pill{% if page.url == 'category/manifesto--vision/' %} is-active{% endif %}">Manifesto &amp; Vision</a>
-          <a href="{{ 'category/architecture--runtime/' | url }}" class="ap-cat-pill{% if page.url == 'category/architecture--runtime/' %} is-active{% endif %}">Architecture &amp; Runtime</a>
-          <a href="{{ 'category/surfaces--ecosystem/' | url }}" class="ap-cat-pill{% if page.url == 'category/surfaces--ecosystem/' %} is-active{% endif %}">Surfaces &amp; Ecosystem</a>
-          <a href="{{ 'tags/' | url }}" class="ap-cat-pill ap-cat-pill-subtle">Browse Tags →</a>
+        <nav class="ap-category-bar" aria-label="{{ i18n.topics_aria }}">
+          <a href="{{ '' | url }}" class="ap-cat-pill{% if page.is_homepage %} is-active{% endif %}">{{ i18n.all_posts }}</a>
+          <a href="{{ 'category/manifesto--vision/' | url }}" class="ap-cat-pill{% if page.url == 'category/manifesto--vision/' %} is-active{% endif %}">{{ i18n.categories.manifesto }}</a>
+          <a href="{{ 'category/architecture--runtime/' | url }}" class="ap-cat-pill{% if page.url == 'category/architecture--runtime/' %} is-active{% endif %}">{{ i18n.categories.architecture }}</a>
+          <a href="{{ 'category/surfaces--ecosystem/' | url }}" class="ap-cat-pill{% if page.url == 'category/surfaces--ecosystem/' %} is-active{% endif %}">{{ i18n.categories.surfaces }}</a>
+          <a href="{{ 'tags/' | url }}" class="ap-cat-pill ap-cat-pill-subtle">{{ i18n.browse_tags }}</a>
         </nav>
       </div>
     </section>

@@ -8,7 +8,7 @@
         </span>
         <span class="brand-wordmark">apstack</span>
       </a>
-      <a href="{{ '' | url }}" class="brand-note">Blog</a>
+      <a href="{{ '' | url }}" class="brand-note">{{ i18n.blog }}</a>
     </div>
 
     <div class="md-header__title" data-md-component="header-title" hidden>
@@ -18,7 +18,7 @@
       </div>
     </div>
 
-    <nav id="site-navigation" class="nav-links" aria-label="Main navigation" data-open="false">
+    <nav id="site-navigation" class="nav-links" aria-label="{{ i18n.main_nav_aria }}" data-open="false">
       {# Products dropdown (mirrors ../apwebsite/src/components/common/Navbar.tsx) #}
       <div class="nav-dropdown" data-dropdown="products" data-open="false" data-align="start">
         <button
@@ -28,14 +28,14 @@
           aria-controls="nav-products-menu"
           aria-haspopup="true"
         >
-          <span>Products</span>
+          <span>{{ i18n.products }}</span>
           <svg class="nav-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6"/>
           </svg>
         </button>
-        <div id="nav-products-menu" class="nav-dropdown-menu" role="menu" aria-label="Products" hidden>
-          <div class="nav-dropdown-group" role="group" aria-label="Core">
-            <div class="nav-dropdown-group-label">Core</div>
+        <div id="nav-products-menu" class="nav-dropdown-menu" role="menu" aria-label="{{ i18n.products_menu_aria }}" hidden>
+          <div class="nav-dropdown-group" role="group" aria-label="{{ i18n.core_group }}">
+            <div class="nav-dropdown-group-label">{{ i18n.core_group }}</div>
             <a href="{{ site_url }}/products/apcore" role="menuitem">
               <span class="nav-dropdown-item-label">
                 <img src="{{ 'assets/images/products/apcore.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
@@ -43,8 +43,8 @@
               </span>
             </a>
           </div>
-          <div class="nav-dropdown-group" role="group" aria-label="APCore Kit">
-            <div class="nav-dropdown-group-label">APCore Kit</div>
+          <div class="nav-dropdown-group" role="group" aria-label="{{ i18n.kit_group }}">
+            <div class="nav-dropdown-group-label">{{ i18n.kit_group }}</div>
             <a href="{{ site_url }}/products/apcore-kit" role="menuitem">
               <span class="nav-dropdown-item-label">
                 <img src="{{ 'assets/images/products/apcore-kit.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
@@ -52,8 +52,8 @@
               </span>
             </a>
           </div>
-          <div class="nav-dropdown-group" role="group" aria-label="Ecosystem">
-            <div class="nav-dropdown-group-label">Ecosystem</div>
+          <div class="nav-dropdown-group" role="group" aria-label="{{ i18n.ecosystem_group }}">
+            <div class="nav-dropdown-group-label">{{ i18n.ecosystem_group }}</div>
             <a href="{{ site_url }}/products/flowvane" role="menuitem">
               <span class="nav-dropdown-item-label">
                 <img src="{{ 'assets/images/products/flowvane.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
@@ -70,7 +70,7 @@
         </div>
       </div>
 
-      <a href="{{ site_url }}/#golden-path">Architecture</a>
+      <a href="{{ site_url }}/#golden-path">{{ i18n.architecture }}</a>
 
       {# Docs dropdown (mirrors ../apwebsite/src/components/common/Navbar.tsx) #}
       <div class="nav-dropdown" data-dropdown="docs" data-open="false" data-align="end">
@@ -81,14 +81,14 @@
           aria-controls="nav-docs-menu"
           aria-haspopup="true"
         >
-          <span>Docs</span>
+          <span>{{ i18n.docs }}</span>
           <svg class="nav-dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6"/>
           </svg>
         </button>
-        <div id="nav-docs-menu" class="nav-dropdown-menu" role="menu" aria-label="Docs" hidden>
-          <div class="nav-dropdown-group" role="group" aria-label="Core">
-            <div class="nav-dropdown-group-label">Core</div>
+        <div id="nav-docs-menu" class="nav-dropdown-menu" role="menu" aria-label="{{ i18n.docs_menu_aria }}" hidden>
+          <div class="nav-dropdown-group" role="group" aria-label="{{ i18n.core_group }}">
+            <div class="nav-dropdown-group-label">{{ i18n.core_group }}</div>
             <a href="https://apcore.apstack.org/" target="_blank" rel="noopener noreferrer" role="menuitem">
               <span class="nav-dropdown-item-label">
                 <img src="{{ 'assets/images/products/apcore.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
@@ -99,8 +99,8 @@
               </svg>
             </a>
           </div>
-          <div class="nav-dropdown-group" role="group" aria-label="APCore Kit">
-            <div class="nav-dropdown-group-label">APCore Kit</div>
+          <div class="nav-dropdown-group" role="group" aria-label="{{ i18n.kit_group }}">
+            <div class="nav-dropdown-group-label">{{ i18n.kit_group }}</div>
             <a href="https://apcore-kit.apstack.org/" target="_blank" rel="noopener noreferrer" role="menuitem">
               <span class="nav-dropdown-item-label">
                 <img src="{{ 'assets/images/products/apcore-kit.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
@@ -111,8 +111,8 @@
               </svg>
             </a>
           </div>
-          <div class="nav-dropdown-group" role="group" aria-label="Ecosystem">
-            <div class="nav-dropdown-group-label">Ecosystem</div>
+          <div class="nav-dropdown-group" role="group" aria-label="{{ i18n.ecosystem_group }}">
+            <div class="nav-dropdown-group-label">{{ i18n.ecosystem_group }}</div>
             <a href="https://flowvane.apstack.org/" target="_blank" rel="noopener noreferrer" role="menuitem">
               <span class="nav-dropdown-item-label">
                 <img src="{{ 'assets/images/products/flowvane.svg' | url }}" alt="" width="18" height="18" class="nav-dropdown-emblem">
@@ -135,27 +135,38 @@
         </div>
       </div>
 
-      <a href="{{ '' | url }}" class="nav-link-blog{% if not (page and page.url == 'tags/') %} is-active{% endif %}">Blog</a>
-      <a href="{{ 'tags/' | url }}" class="{% if page and page.url == 'tags/' %}is-active{% endif %}">Tags</a>
+      <a href="{{ '' | url }}" class="nav-link-blog{% if not (page and page.url == 'tags/') %} is-active{% endif %}">{{ i18n.blog }}</a>
+      <a href="{{ 'tags/' | url }}" class="{% if page and page.url == 'tags/' %}is-active{% endif %}">{{ i18n.tags }}</a>
 
       <a href="https://github.com/apstack" target="_blank" rel="noopener noreferrer" class="nav-github">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
           <path d="M9 18c-4.51 2-5-2-7-2"/>
         </svg>
-        <span>GitHub</span>
+        <span>{{ i18n.github }}</span>
       </a>
     </nav>
 
     <div class="header-utilities">
+      <div class="ap-lang-switch" role="group" aria-label="{{ i18n.language_switch_aria }}">
+        <span class="ap-lang-switch__current" aria-current="true" lang="{{ language_switch.current.locale }}">{{ language_switch.current.label }}</span>
+        <a
+          class="ap-lang-switch__link"
+          href="{{ language_switch.other.href }}"
+          hreflang="{{ language_switch.other.hreflang }}"
+          lang="{{ language_switch.other.locale }}"
+          title="{{ language_switch.other.title }}"
+        >{{ language_switch.other.label }}</a>
+      </div>
+
       {% if "material/search" in config.plugins %}
         {% set search = config.plugins["material/search"] | attr("config") %}
         {% if search.enabled %}
-          <label class="ap-search-trigger" for="__search" title="Search articles (/)">
+          <label class="ap-search-trigger" for="__search" title="{{ i18n.search_title }}">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
             </svg>
-            <span class="ap-search-label">Search</span>
+            <span class="ap-search-label">{{ i18n.search }}</span>
             <kbd class="ap-search-kbd">/</kbd>
           </label>
           {% include "partials/search.html" %}
@@ -166,7 +177,7 @@
         id="ap-nav-toggle"
         class="nav-menu-toggle"
         type="button"
-        aria-label="Toggle menu"
+        aria-label="{{ i18n.toggle_menu }}"
         aria-expanded="false"
         aria-controls="site-navigation"
       >
