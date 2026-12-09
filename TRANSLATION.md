@@ -39,6 +39,23 @@ UI 文案与注释。
 | annotation | 注解 | `readonly`、`destructive` 等作为代码保留原样。 |
 | AI-perceivable | AI 可感知 | 品牌化表述，全站统一（站点头部、页脚、首页标题）。 |
 | AI-Perceivable Stack | AI 可感知技术栈 | |
+| harness | 外壳 | 单独出现时用「外壳」；`Agent Harness` → 智能体外壳。 |
+| kernel | 内核 | `protocol kernel` → 协议内核。 |
+| surface | 接口面 | 与 capability surface 一致，不译作「表面」。 |
+| approval gate | 审批门禁 | |
+| silent infrastructure | 沉默的基础设施 | 指无法被 AI 感知的定制外壳。 |
+| scaling rot | 规模化腐烂 | |
+| display overlay | 显示覆盖 | Material/`DisplayResolver` 语境。 |
+| conventional scanner | 约定式扫描器 | `ConventionScanner` 作为类名保留英文。 |
+| thought span | 思维 Span | Span 保留英文。 |
+| Run | Run | FlowVane 的持久化执行实例，保留英文与大小写。 |
+| durable submission | 持久化提交 | |
+| idempotency key | 幂等键 | |
+| dispatcher | 调度器 | |
+| admission control | 准入控制 | |
+| ledger / reservation | 账本 / 预留 | token 预算语境。 |
+| binding / shim | 绑定 / shim | `callpact` 语境；shim 不译。 |
+| execution tier | 执行层级 | `tier: scanned` 等标识符保留原样。 |
 
 产品名、仓库名、协议名一律不译，保持英文原样：`apcore`、`APCore Kit`、`apcore-kit`、
 `CallPact`、`FlowVane`、`MCP`、`A2A`、`REST`、`CLI`、`SDK`、`OpenTelemetry`、`Swagger`、
