@@ -368,6 +368,44 @@ body {
   gap: 8px;
 }
 
+/* Language switcher (EN / 中文), sits next to search in the header toolbar */
+.ap-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid rgba(182, 206, 232, 0.85);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  font-size: 0.76rem;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.ap-lang-switch__current,
+.ap-lang-switch__link {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.ap-lang-switch__current {
+  background: var(--blue-fill);
+  color: var(--blue);
+}
+
+.ap-lang-switch__link:hover {
+  color: var(--blue);
+  background: var(--blue-fill);
+  text-decoration: none;
+}
+
 .ap-search-trigger {
   display: inline-flex;
   align-items: center;

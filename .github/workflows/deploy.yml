@@ -30,8 +30,12 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Build blog
+      - name: Build blog (English)
         run: mkdocs build --strict
+
+      # Must run after the English build: it writes site/zh/ inside site/.
+      - name: Build blog (Chinese)
+        run: mkdocs build -f mkdocs.zh.yml --strict
 
       - name: Upload GitHub Pages artifact
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

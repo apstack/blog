@@ -3,10 +3,10 @@
 {% if "navigation.footer" in features and page and page.meta and page.meta.date and (page.previous_page or page.next_page) %}
   {% if not (page.meta and page.meta.hide and "footer" in page.meta.hide) %}
     <div class="ap-post-pager-wrap">
-      <nav class="ap-wrap ap-post-pager" aria-label="Post navigation">
+      <nav class="ap-wrap ap-post-pager" aria-label="{{ i18n.post_navigation_aria }}">
         {% if page.previous_page %}
           <a href="{{ page.previous_page.url | url }}" class="ap-pager-link ap-pager-prev">
-            <span class="ap-pager-dir">← Previous</span>
+            <span class="ap-pager-dir">{{ i18n.previous_post }}</span>
             <span class="ap-pager-title">{{ page.previous_page.title }}</span>
           </a>
         {% else %}
@@ -14,7 +14,7 @@
         {% endif %}
         {% if page.next_page %}
           <a href="{{ page.next_page.url | url }}" class="ap-pager-link ap-pager-next">
-            <span class="ap-pager-dir">Next →</span>
+            <span class="ap-pager-dir">{{ i18n.next_post }}</span>
             <span class="ap-pager-title">{{ page.next_page.title }}</span>
           </a>
         {% endif %}
@@ -62,38 +62,38 @@
           </span>
           <strong class="brand-wordmark">apstack</strong>
         </a>
-        <p>AI Perceivable Stack</p>
-        <p>An open-source stack for application capabilities, tool execution, and workflow orchestration.</p>
+        <p>{{ i18n.tagline }}</p>
+        <p>{{ i18n.footer_description }}</p>
       </div>
 
       <nav class="footer-nav" aria-labelledby="footer-projects">
-        <h2 id="footer-projects">Products and ecosystem</h2>
+        <h2 id="footer-projects">{{ i18n.products_heading }}</h2>
         <ul>
           <li><a href="{{ site_url }}/products/apcore">apcore</a></li>
           <li><a href="{{ site_url }}/products/apcore-kit">apcore-kit</a></li>
           <li><a href="{{ site_url }}/products/callpact">callpact</a></li>
           <li><a href="{{ site_url }}/products/flowvane">flowvane</a></li>
-          <li><a href="{{ site_url }}/#ecosystem">Adapters and ecosystem</a></li>
+          <li><a href="{{ site_url }}/#ecosystem">{{ i18n.ecosystem_link }}</a></li>
         </ul>
       </nav>
 
       <nav class="footer-nav" aria-labelledby="footer-resources">
-        <h2 id="footer-resources">Developer resources</h2>
+        <h2 id="footer-resources">{{ i18n.resources_heading }}</h2>
         <ul>
-          <li><a href="https://apcore.apstack.org/getting-started/">SDK quick start</a></li>
-          <li><a href="https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md" target="_blank" rel="noopener noreferrer">Protocol specification</a></li>
-          <li><a href="https://github.com/apstack/apcore/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Release and migration notes</a></li>
-          <li><a href="https://github.com/apstack/apcore/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">Roadmap</a></li>
+          <li><a href="https://apcore.apstack.org/getting-started/">{{ i18n.sdk_quick_start }}</a></li>
+          <li><a href="https://github.com/apstack/apcore/blob/main/docs/spec/protocol-spec.md" target="_blank" rel="noopener noreferrer">{{ i18n.protocol_spec }}</a></li>
+          <li><a href="https://github.com/apstack/apcore/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">{{ i18n.release_notes }}</a></li>
+          <li><a href="https://github.com/apstack/apcore/blob/main/ROADMAP.md" target="_blank" rel="noopener noreferrer">{{ i18n.roadmap }}</a></li>
         </ul>
       </nav>
 
       <nav class="footer-nav" aria-labelledby="footer-community">
-        <h2 id="footer-community">Community</h2>
+        <h2 id="footer-community">{{ i18n.community_heading }}</h2>
         <ul>
-          <li><a href="https://github.com/apstack" target="_blank" rel="noopener noreferrer">GitHub organization</a></li>
-          <li><a href="https://github.com/orgs/apstack/discussions" target="_blank" rel="noopener noreferrer">Discussions and feedback</a></li>
-          <li><a href="https://github.com/apstack/apcore/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a></li>
-          <li><a href="{{ '' | url }}">Blog</a></li>
+          <li><a href="https://github.com/apstack" target="_blank" rel="noopener noreferrer">{{ i18n.github_org }}</a></li>
+          <li><a href="https://github.com/orgs/apstack/discussions" target="_blank" rel="noopener noreferrer">{{ i18n.discussions }}</a></li>
+          <li><a href="https://github.com/apstack/apcore/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">{{ i18n.contribute }}</a></li>
+          <li><a href="{{ '' | url }}">{{ i18n.blog }}</a></li>
           <li><a href="https://x.com/apstackorg" target="_blank" rel="noopener noreferrer">X</a></li>
         </ul>
       </nav>
@@ -103,7 +103,7 @@
       <span>© 2026 apstack</span>
       <a href="https://github.com/apstack/apcore/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">apcore · Apache-2.0</a>
       <a href="https://www.bestpractices.dev/projects/12294" target="_blank" rel="noopener noreferrer">apcore · OpenSSF Best Practices</a>
-      <a href="#site-top" class="back-to-top">Back to top</a>
+      <a href="#site-top" class="back-to-top">{{ i18n.back_to_top }}</a>
     </div>
   </div>
 </footer>

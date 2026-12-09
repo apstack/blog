@@ -2,10 +2,9 @@
 {% if giscus and page and page.meta and page.meta.date and page.meta.comments is not sameas false %}
   <section class="ap-comments" aria-labelledby="__comments">
     <div class="ap-comments__header">
-      <h2 id="__comments" class="ap-comments__title">Comments</h2>
+      <h2 id="__comments" class="ap-comments__title">{{ i18n.comments }}</h2>
       <p class="ap-comments__note">
-        Join the discussion via
-        <a href="https://github.com/{{ giscus.repo }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>.
+        {{ i18n.comments_note_prefix }}<a href="https://github.com/{{ giscus.repo }}/discussions" target="_blank" rel="noopener noreferrer">{{ i18n.comments_note_link }}</a>{{ i18n.comments_note_suffix }}
       </p>
     </div>
     <script

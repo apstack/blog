@@ -1,0 +1,80 @@
+# Chinese build of the apstack blog, published at https://blog.apstack.org/zh/.
+#
+# Run after the English build: the English build writes site/ (and cleans it),
+# this one writes site/zh/ inside it.
+#
+#   mkdocs build --strict                       # English -> site/
+#   mkdocs build -f mkdocs.zh.yml --strict      # Chinese -> site/zh/
+INHERIT: mkdocs.yml
+
+docs_dir: docs-zh
+site_dir: site/zh
+
+site_name: apstack 博客
+site_description: apstack 与 apcore 生态的工程文章、架构深入解析与更新。
+site_author: apstack 团队
+site_url: https://blog.apstack.org/zh/
+
+theme:
+  language: zh
+
+plugins:
+  - search:
+      lang: zh
+      # Split on whitespace plus single CJK characters so Chinese search works.
+      separator: '[\s\u200b\-]|[\u4e00-\u9fff]'
+  - blog:
+      blog_dir: .
+      post_dir: "{blog}/posts"
+      post_url_format: "{slug}"
+      post_date_format: long
+      post_readtime: true
+      post_excerpt: optional
+      pagination_per_page: 9
+      archive_date_format: yyyy
+      categories_allowed:
+        - 宣言与愿景
+        - 架构与运行时
+        - 接口与生态
+  - tags
+  - rss:
+      match_path: "posts/.*"
+      use_git: false
+      date_from_meta:
+        as_creation: date
+      categories:
+        - categories
+        - tags
+
+nav:
+  - 博客: index.md
+  - 标签: tags.md
+
+# Mirrors mkdocs.yml (lists are replaced, not merged, by INHERIT) with one
+# change: `toc.slugify` keeps Unicode so a Chinese heading without an explicit
+# anchor gets a readable id such as `#认知税` instead of `#_4`. Post headings in
+# docs-zh/posts/ still carry explicit English anchors (enforced by
+# hooks/i18n.py and documented in TRANSLATION.md).
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+extra:
+  locale: zh
+  giscus:
+    # giscus maps discussions by pathname, so /zh/... gets its own threads.
+    lang: zh-CN
