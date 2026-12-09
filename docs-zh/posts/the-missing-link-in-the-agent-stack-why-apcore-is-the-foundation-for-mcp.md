@@ -17,7 +17,7 @@ cover: assets/images/covers/the-missing-link-in-the-agent-stack-why-apcore-is-th
 description: 用 APCore Kit 中的 MCP 集成，把已注册的 apcore 模块暴露为 MCP 工具。
 ---
 
-# 智能体栈中缺失的一环：为什么 apcore 是 MCP 的基础
+# 智能体栈中缺失的一环：为什么 apcore 是 MCP 的基础 { #the-missing-link-in-the-agent-stack-why-apcore-is-the-foundation-for-mcp }
 
 如果你最近在关注 AI 智能体领域，多半已经被一波缩写词和框架拍在脸上。Anthropic 发布了 **MCP（Model Context Protocol）**，OpenAI 有 **Structured Outputs**，**LangChain** 和 **LlamaIndex** 也各有自己的工具生态。
 
@@ -30,7 +30,7 @@ description: 用 APCore Kit 中的 MCP 集成，把已注册的 apcore 模块暴
 
 * * *
 
-## 定义智能体栈
+## 定义智能体栈 { #defining-the-agent-stack }
 
 要理解我们处在什么位置，需要按这些技术各自解决的问题来分类：
 
@@ -48,7 +48,7 @@ description: 用 APCore Kit 中的 MCP 集成，把已注册的 apcore 模块暴
 
 * * *
 
-## 为什么 MCP 需要一套模块标准
+## 为什么 MCP 需要一套模块标准 { #why-mcp-needs-a-module-standard }
 
 Anthropic 的 MCP 是一套出色的**传输协议**。它规定了如何在客户端（比如 Claude）与服务器之间发送请求，但没有规定服务器内部的代码该如何组织，也不提供内置 ACL、跨语言一致性，或者一条有安全保障的执行流水线。
 
@@ -66,7 +66,7 @@ Anthropic 的 MCP 是一套出色的**传输协议**。它规定了如何在客�
 
 * * *
 
-## Schema 转换与 OpenAI 兼容
+## Schema 转换与 OpenAI 兼容 { #schema-conversion-openai-compatibility }
 
 LLM 对 JSON Schema 很挑剔。例如 OpenAI 的「Strict Mode」要求 `additionalProperties: false`，并且对可选字段有特定处理方式。
 
@@ -80,7 +80,7 @@ MCP 集成包含 **SchemaConverter** 与一个 OpenAI 工具转换器。它们�
 
 * * *
 
-## 工具浏览器：可交互调试
+## 工具浏览器：可交互调试 { #the-tool-explorer-interactive-debugging }
 
 在 Python SDK 中，用 `--explorer` 通过 HTTP 启动 MCP 服务器，就可以在浏览器里查看工具。
 
@@ -100,7 +100,7 @@ apcore-mcp --extensions-dir ./extensions --transport streamable-http --port 8000
 
 * * *
 
-## 结语：你 MCP 策略的骨干
+## 结语：你 MCP 策略的骨干 { #conclusion-the-backbone-of-your-mcp-strategy }
 
 APCore Kit 通过 MCP 暴露的模块契约，与你应用内部使用的是同一套；执行过程由已配置的 apcore 策略治理。
 

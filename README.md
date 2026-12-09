@@ -70,7 +70,9 @@ terminology and typography rules.
 3. Set `title` and `description` in Chinese, translate `categories` to one of
    `宣言与愿景` / `架构与运行时` / `接口与生态`, and keep `tags` in English.
 4. Keep the heading structure, the `<!-- more -->` position, and all code blocks, URLs
-   and `{#custom-anchors}` unchanged. Links to other posts can keep the English file
+   unchanged, and **give every Chinese heading an explicit anchor matching the English page**
+   (`## 认知税 { #the-cognitive-tax }`) — the Chinese build fails when the anchor sequence
+   differs (see `TRANSLATION.md`). Links to other posts can keep the English file
    name: in the Chinese build they resolve to the Chinese page (translated or fallback).
 5. Run `mkdocs build -f mkdocs.zh.yml --strict`.
 

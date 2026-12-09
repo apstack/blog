@@ -67,6 +67,22 @@ UI 文案与注释。
 - 标题层级（`#`/`##`/`###` 的数量与顺序）、列表与表格结构。
 - 图片 `alt` 文本可以翻译，但图片路径不能动。
 
+### 标题锚点（硬规则，构建期强制）
+
+**每个中文标题都必须带与英文页完全相同的显式锚点**，写法为 `{ #<英文页同名锚点> }`：
+
+```markdown
+## 认知税 { #the-cognitive-tax }
+## 我们相信什么 { #what-we-believe }
+```
+
+- 锚点集合**与顺序**必须与 `docs/posts/<同名>.md` 逐个对应；新增或删减小节时两边要一起改。
+- 中文构建会在 `hooks/i18n.py` 中逐篇比对中英标题锚点，不一致时直接让构建失败，报错
+  `Chinese heading anchors must match the English post exactly ...`，并列出期望与实际序列。
+- `mkdocs.zh.yml` 的 `toc.slugify` 保留 Unicode，未标注点的中文标题会得到 `#认知税` 这类可读锚点，
+  但这只适用于临时草稿；正式译文一律显式声明，保证跨语言深链（`/slug/#anchor` ↔ `/zh/slug/#anchor`）
+  与英文页一致。
+
 ## 4. front matter 规则
 
 ```yaml

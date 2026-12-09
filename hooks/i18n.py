@@ -36,6 +36,8 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 import yaml
+from markdown.extensions.toc import slugify as markdown_slugify, unique as markdown_unique
+from mkdocs.exceptions import PluginError
 from mkdocs.plugins import event_priority
 from mkdocs.structure.files import File
 
@@ -86,11 +88,11 @@ FALLBACK_BODY = "以下为英文原文。"
 # Strings that contain `{name}` are HTML templates rendered with `| safe`; the
 # page title is escaped before it is substituted.
 
-STRINGS: dict[str, dict[str, str]] = {
+STRINGS: dict[str, dict[str, Any]] = {
     "en": {
         "language_label": "EN",
         "language_switch_aria": "Language",
-        "language_switch_title": "Switch to {language}",
+        "language_switch_titles": {"zh": "Read in Chinese"},
         # Header
         "main_nav_aria": "Main navigation",
         "products": "Products",
@@ -175,7 +177,7 @@ STRINGS: dict[str, dict[str, str]] = {
     "zh": {
         "language_label": "中文",
         "language_switch_aria": "语言",
-        "language_switch_title": "切换到{language}",
+        "language_switch_titles": {"en": "阅读英文版"},
         # Header
         "main_nav_aria": "主导航",
         "products": "产品",
@@ -293,6 +295,13 @@ FRONT_MATTER_RE = re.compile(r"\A---[ \t]*\r?\n(.*?)\r?\n---[ \t]*(?:\r?\n|\Z)",
 CJK_RE = re.compile(r"[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]")
 WORD_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’._-]*")
 
+# Heading parsing for the anchor check (see _check_translation_anchors).
+FENCED_CODE_RE = re.compile(r"^(```|~~~).*?^\1[ \t]*$", re.DOTALL | re.MULTILINE)
+HTML_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
+HEADING_RE = re.compile(r"^(#{1,6})[ \t]+(.+?)[ \t]*$", re.MULTILINE)
+HEADING_ANCHOR_RE = re.compile(r"[ \t]*\{[ \t]*#([^\s}]+)[^}]*\}[ \t]*$")
+MISSING_ANCHOR = "<missing-anchor>"
+
 
 def _read_post(path: Path) -> dict[str, Any]:
     text = path.read_text(encoding="utf-8-sig")
@@ -347,6 +356,65 @@ def _year(date: Any) -> str | None:
         return str(date.year)
     match = re.match(r"(\d{4})", str(date))
     return match.group(1) if match else None
+
+
+def _strip_inline(text: str) -> str:
+    """Reduce inline markdown to the text Python-Markdown would slugify."""
+    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"!\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = re.sub(r"(\*\*|__)(.+?)\1", r"\2", text)
+    text = re.sub(r"(\*|_)(.+?)\1", r"\2", text)
+    text = re.sub(r"~~(.+?)~~", r"\1", text)
+    return text.strip()
+
+
+def _heading_anchors(markdown: str, *, require_explicit: bool = False) -> list[str]:
+    """Heading anchors in document order.
+
+    English pages are parsed the way the ``toc`` extension renders them
+    (explicit ``{#id}`` first, otherwise Python-Markdown's slugify). Chinese
+    pages must declare every anchor explicitly, so a heading without one is
+    reported as ``MISSING_ANCHOR`` instead of a generated slug.
+    """
+    text = HTML_COMMENT_RE.sub("", FENCED_CODE_RE.sub("", markdown))
+    anchors: list[str] = []
+    used: set[str] = set()
+    for match in HEADING_RE.finditer(text):
+        raw = match.group(2)
+        explicit = HEADING_ANCHOR_RE.search(raw)
+        if explicit:
+            anchor = explicit.group(1)
+            used.add(anchor)
+        elif require_explicit:
+            anchor = MISSING_ANCHOR
+        else:
+            anchor = markdown_unique(markdown_slugify(_strip_inline(raw), "-"), used)
+        anchors.append(anchor)
+    return anchors
+
+
+def _check_translation_anchors(repo: Path) -> None:
+    """Fail the Chinese build when a translation's heading anchors differ from English."""
+    english = _posts(repo, "en")
+    for slug, translation in sorted(_posts(repo, "zh").items()):
+        original = english.get(slug)
+        if original is None:
+            continue
+        expected = _heading_anchors(original["body"])
+        found = _heading_anchors(translation["body"], require_explicit=True)
+        if expected == found:
+            continue
+        raise PluginError(
+            "Chinese heading anchors must match the English post exactly "
+            "(one { #anchor } per heading, same order -- see TRANSLATION.md).\n"
+            f"  English: {original['path']}\n"
+            f"  Chinese: {translation['path']}\n"
+            f"  headings without an explicit anchor: {found.count(MISSING_ANCHOR)}\n"
+            f"  expected: {expected}\n"
+            f"  found:    {found}"
+        )
 
 
 def _url_index(repo: Path, locale: str, per_page: int) -> set[str]:
@@ -438,6 +506,7 @@ def on_files(files, *, config):
         return files
 
     translated = set(_posts(_REPO, "zh"))
+    _check_translation_anchors(_REPO)
     pending = {
         slug: post
         for slug, post in _posts(_REPO, "en").items()
@@ -527,8 +596,8 @@ def _language_switch(locale: str, counterpart: str | None) -> dict[str, dict[str
             "label": STRINGS[other]["language_label"],
             "href": _site_path(other, counterpart or ""),
             "hreflang": HREFLANG[other],
-            "title": STRINGS[locale]["language_switch_title"].replace(
-                "{language}", STRINGS[other]["language_label"]
+            "title": STRINGS[locale]["language_switch_titles"].get(
+                other, STRINGS[other]["language_label"]
             ),
         },
     }

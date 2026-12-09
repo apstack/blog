@@ -20,7 +20,7 @@ cover: assets/images/covers/the-11-step-execution-pipeline-a-secured-journey-for
 description: 跟随 APCore 的标准执行策略，从上下文创建与治理检查，一路走到输入校验与结果返回。
 ---
 
-# 11 步执行流水线：每次调用的安全之旅
+# 11 步执行流水线：每次调用的安全之旅 { #the-11-step-execution-pipeline-a-secured-journey-for-every-call }
 
 当 AI 智能体调用一个工具时，我们常把它想成一次简单的「请求—响应」事件。但在 **apcore** 的世界里，每次调用都是一段关乎成败的旅程。无论你调用的是 Python 模块还是 Rust 微服务，这次调用都会经过一条严谨的 **11 步执行流水线**。
 
@@ -31,7 +31,7 @@ description: 跟随 APCore 的标准执行策略，从上下文创建与治理�
 
 * * *
 
-## apcore 执行流水线
+## apcore 执行流水线 { #the-apcore-execution-pipeline }
 
 标准的 `Executor.call()` 策略定义了下面 11 个步骤。部署方可以选择或定制自己的策略；ACL、审批与中间件这几步会查询各自配置的提供方。[执行流水线参考](https://apcore.apstack.org/features/execution-pipeline/)。
 
@@ -75,7 +75,7 @@ FlowVane 保留 Run 历史，并记录组成这段历史的每一次单独调用
 
 * * *
 
-## 技术严谨性：中间件与错误指引
+## 技术严谨性：中间件与错误指引 { #technical-rigor-middleware-error-guidance }
 
 第 6 步与第 10 步在模块执行前后运行中间件。before 钩子先于输入校验运行，因此校验器检查的就是模块最终会收到的值。
 
@@ -83,7 +83,7 @@ FlowVane 保留 Run 历史，并记录组成这段历史的每一次单独调用
 
 * * *
 
-## 结语：信任的骨干
+## 结语：信任的骨干 { #conclusion-the-backbone-of-trust }
 
 AI 系统的可靠性不是偶然，而是执行流水线的一种结构性属性。通过强制走完这 11 个步骤，**apcore** 让每次 AI 调用都像高性能数据库事务一样安全、可预期。
 
