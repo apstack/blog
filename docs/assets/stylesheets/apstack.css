@@ -1045,7 +1045,7 @@ body {
 }
 
 .md-typeset h1 {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: clamp(28px, 2.6vw, 42px);
   font-weight: 760;
   letter-spacing: -0.036em;
@@ -1055,7 +1055,7 @@ body {
 }
 
 .md-typeset h2 {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 26px;
   font-weight: 710;
   letter-spacing: -0.025em;
@@ -1066,7 +1066,7 @@ body {
 }
 
 .md-typeset h3 {
-  font-family: var(--font-sans);
+  font-family: var(--font-serif);
   font-size: 20px;
   font-weight: 680;
   letter-spacing: -0.015em;
