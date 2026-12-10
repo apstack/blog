@@ -1073,6 +1073,13 @@ body {
   color: var(--ink);
 }
 
+/* zh headings: keep Fraunces for Latin brand words, system sans for CJK */
+html[lang="zh"] .md-typeset h1,
+html[lang="zh"] .md-typeset h2,
+html[lang="zh"] .md-typeset h3 {
+  font-family: "Fraunces", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+}
+
 .md-typeset a {
   color: var(--blue);
   text-underline-offset: 0.22em;
