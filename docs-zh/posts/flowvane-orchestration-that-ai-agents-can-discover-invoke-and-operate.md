@@ -50,10 +50,12 @@ FlowVane 使用 Core 与 APCore Kit 中的各项集成来描述并暴露这些�
 
 需要认证的服务边界使用经过验证的身份、任务归属与执行器能力检查。对外集成可以使用由服务端持有的连接配置与凭证引用，对外公布的结果与诊断信息会做脱敏。这些控制为团队提供了具体的落点，用来约束谁可以操作某个工作流，以及它如何触达外部系统。
 
-本地探索时，统一服务器可以在一个进程里同时暴露 REST、A2A 与 MCP：
+FlowVane `0.28.0` 基于 **APCore `0.35.0`** 与 **`apcore-kit[a2a,cli,config,mcp,ops]>=0.3.0,<0.4`** 运行。执行器始终处于受治理模式（使用统一的 `ApprovalHandler` 替代 `GovernedApprovalHandler`），经过认证的 REST 调用与 SSE 流会绑定到专用的 `HostManaged` Core 入口，`PublicExecutor` 负责在传输边界完成输出与错误投影。统一服务、独立 REST、独立 A2A 与 MCP 入口都会共用同一个持久化审计接收器（来自 `apcore_kit.ops` 的 `GovernedAuditLog`），无论是否开启 `--auth` 或使用回环绑定。
+
+HTTP 启动器默认绑定 `127.0.0.1`。`flowvane serve --all` 与 MCP HTTP/SSE 在所有绑定地址上都要求 `--auth`（并配置 JWT 校验密钥）；独立 REST 与 A2A 在非回环绑定上要求 `--auth`。在一个进程里同时暴露 REST、A2A 与 MCP 的统一服务器启动命令如下：
 
 ```bash
-flowvane serve --all
+flowvane serve --all --auth
 ```
 
 默认端口是 8000，REST 发现位于 `/modules`，HTTP 文档位于 `/docs`，A2A 位于 `/a2a`，MCP 位于 `/mcp`。

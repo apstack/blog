@@ -170,7 +170,7 @@ callpact serve --acl ~/.callpact/acl.yaml
 callpact a2a --acl ~/.callpact/acl.yaml
 ```
 
-服务器要求显式传入 `--acl` 才能进行访问控制。本地执行使用调用方 `local`，并在存在时加载默认 ACL；若没有加载 ACL，访问控制就不生效。传输层身份认证与操作授权是彼此独立的配置事项。
+服务器要求身份认证（拒绝 `--auth none`）、显式 `--acl` 与持久化 fail-closed 审计接收器。在 CallPact `0.19.0`（基于 APCore `0.35.0` 与 APCore Kit `0.3.0`）中，MCP Explorer 路由要求与 `/mcp` 相同的凭据。本地执行使用调用方 `local`，并在存在时加载默认 ACL；若没有加载 ACL，访问控制就不生效。传输层身份认证与操作授权仍然是彼此独立的配置事项。
 
 ## 纳入已有的 HTTP API { #include-existing-http-apis }
 
@@ -181,7 +181,7 @@ CallPact 还可以在 MCP 或 A2A 服务器启动时，从 OpenAPI 3.0 或 3.1 �
 ```bash
 callpact serve --openapi ./openapi.yaml \
   --openapi-base-url https://api.example.com \
-  --acl ./acl.yaml --no-log-arguments
+  --acl ./acl.yaml
 ```
 
 初始的代理接口面支持路径参数、GET/DELETE/HEAD/OPTIONS/TRACE 的查询参数、POST/PUT/PATCH 的 JSON 请求体，以及 JSON 响应。多部分上传、按输入区分的 header/cookie 参数与非 JSON 响应不在该接口面内。拉取规范所用凭证、上游 API 凭证与入站客户端凭证三者保持分离。
@@ -196,9 +196,9 @@ callpact serve --openapi ./openapi.yaml \
 - **已配置的 ACL**决定哪些调用方可以调用哪些模块。
 - **审批检查**在要求来自升级型参数时，会按实际发送的参数计算。原生本地执行、PATH shim 与 `callpact sh` 会在控制终端上提示，并对非交互调用给出补救提示后拒绝，而不是挂起。MCP 的交互式审批需显式开启，且需要兼容的客户端。A2A 没有交互式审批传输；审批存储支持需要库层面集成。
 - **路径检查**把 schema 标注过的文件系统参数对照系统与凭证边界进行解析。
-- **进程控制**直接使用 argv，不评估 shell 命令字符串，并强制超时；捕获的输出有长度上限。
+- **进程控制**直接使用 argv，不评估 shell 命令字符串，并强制超时；捕获的输出有长度上限。在 APCore `0.35.0` 上，可编辑中间件链被替换为第 8 步的 `HealthOnlyCircuitBreaker` `AdmissionGuard` 与受治理审计接收器；失败的命令绝不会自动重新分发（即使带有 `idempotent` 注解），因为子进程可能已经启动。旧参数 `--no-retry` 与 `--no-log-arguments` 仅作兼容空操作保留——CallPact 不再记录任何参数或输出载荷。
 - **环境策略**随入口点而变。捕获式执行（MCP、A2A 与模块 JSON）会清空环境并只透传一份很小的白名单，因此 CallPact 自身环境里的密钥不会泄漏给被包裹的工具。本地 `exec`、PATH shim 与 `callpact sh` 继承调用方的环境，让读取 `GH_TOKEN`、`AWS_PROFILE`、`KUBECONFIG`、`SSH_AUTH_SOCK` 的凭证辅助程序继续可用，同时动态加载器变量（`LD_PRELOAD`、`LD_LIBRARY_PATH`、`DYLD_*`）会在子进程启动前被移除。这种继承是一个信任决策，而不是一处缺口：本地执行的工具可以使用你的凭证。
-- **审计记录**捕获执行、拒绝与 ACL 决策，但不在审计轨迹中保存参数值，并标明所使用的执行层级。
+- **审计记录**直接来自受治理的审计接收器（取代了早期的 `FailureLogMiddleware`），捕获执行、拒绝与 ACL 决策，但不在审计轨迹或追踪输出中保存参数值或审批令牌凭据，并标明所使用的执行层级。
 
 这些控制的覆盖范围是明确界定的。CallPact **不是操作系统沙箱**：被允许的进程以宿主进程的权限运行。管道的重定向由调用方的 shell 掌握，基于 schema 的路径检查只覆盖已声明的路径参数，而不是进程可能访问的每一个文件。启动器会改变命令查找顺序——`callpact sh --locked` 把 `PATH` 收窄到 shim 目录与显式 `--allow-path` 条目，但绝对路径、内建命令、函数与 `sudo` 仍然在它之外运行。扫描层级只校验 argv，并不会把推断出的语法变成复核过的契约。请在工作负载需要的账户、容器、虚拟机或操作系统隔离边界内使用 CallPact；[威胁模型](https://github.com/apstack/callpact/blob/main/docs/threat-model.md) 说明了这条边界。
 

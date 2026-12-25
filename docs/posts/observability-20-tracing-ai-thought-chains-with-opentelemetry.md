@@ -12,60 +12,72 @@ tags:
 - opentelemetry
 - discovery
 cover: assets/images/covers/observability-20-tracing-ai-thought-chains-with-opentelemetry.jpg
-description: '"Why did the Agent do that?"'
+description: Correlate AI calls with W3C TraceContext, Step 11 OutcomeObservers, redaction, and host OpenTelemetry export in APCore 0.35 and Kit 0.3.
 ---
 
 # Observability 2.0: Tracing AI "Thought Chains" with OpenTelemetry
 
-"Why did the Agent do that?" 
+"Why did the Agent do that?"
 
 If you are building Agentic systems today, this is the question that keeps you up at night. AI Agents are inherently non-deterministic. They loop, they reason, and they call multiple tools in sequences that are hard to predict. When a multi-step task fails, a traditional stack trace is useless. You don't just need to know *where* the code crashed; you need to know *what* the AI was thinking.
 
 <!-- more -->
 
-
-In this post, the conclusion of our **Engine** volume, we explore how **apcore** integrates with **OpenTelemetry (OTel)** to turn the "Black Box" of AI reasoning into a transparent, traceable "Glass Box."
+In **APCore 0.35.0** and **APCore Kit 0.3.0**, observability follows a strict zero-I/O boundary: Core keeps W3C trace propagation, `x-sensitive` redaction, two-phase `AuditSink`, and pure-memory perception observers, while `apcore-kit/ops` supplies structured logging, metrics, Prometheus rendering, and usage export—and your host's OpenTelemetry SDK owns spans, sampling, and export.
 
 ---
 
 ## The Concept of the "Thought Span"
 
-In traditional distributed tracing, a "Span" represents a single unit of work—like an HTTP request or a database query. In apcore, we introduce the **Thought Span**.
+In traditional distributed tracing, a "Span" represents a single unit of work—like an HTTP request or a database query. In an apcore-based system, the host adapter creates spans at its transport boundary while Core maintains trace continuity and settles structured telemetry.
 
-When tracing is enabled and the call reaches the tracing middleware, APCore creates a span for module execution. The span records the module ID, caller ID, duration, outcome, and an error code on failure. Export depends on the configured sampler and exporter. ACL audit records, approval events, and application payload logging are separate signals. Configure redaction for any application data you choose to collect. [Observability reference](https://apcore.apstack.org/features/observability/).
+Core exposes two distinct signals:
+
+- **Step 11 `OutcomeObserver`s**: Read-only observers (including built-in pure-memory `ErrorHistoryObserver` and `ThresholdAlertObserver` in Core, plus `LoggingObserver` and `MetricsObserver` in `apcore-kit/ops`) receive a settled, redacted snapshot covering module ID, trace ID, attempt ID, duration, outcome, and error code. They cannot modify the invocation result.
+- **Two-phase `AuditSink`**: Records audit intent at Step 8 and terminal acknowledgement at Step 11, separate from telemetry export.
+
+See the [observability reference](https://apcore.apstack.org/features/observability/) and [typed execution hooks](https://apcore.apstack.org/features/middleware-system/).
 
 ---
 
 ## Distributed Tracing: From LLM to DB
 
-One of the most powerful features of apcore is its ability to propagate the `trace_id` across network boundaries.
+One of the most powerful features of apcore is its ability to propagate the `trace_id` across network boundaries with **`TraceContext`**.
 
 Imagine a user makes a request to your web frontend. That request enters a `fastapi-apcore` adapter, triggers an Orchestrator Agent, which then calls a tool module, which finally queries a PostgreSQL database.
 
-APCore supports W3C Trace Context. When each network boundary propagates `traceparent` and the participating services export compatible spans, a backend such as Jaeger or Grafana Tempo can show the calls in a single trace. The trace records observed calls and timing.
+`TraceContext` implements W3C Trace Context (`traceparent` and `tracestate`) consistently across Python, TypeScript, and Rust:
+
+- `TraceContext.extract(headers)` parses inbound headers case-insensitively and preserves `trace_flags` and ordered `tracestate` entries.
+- `Context.create(trace_parent=trace_parent)` joins the upstream trace.
+- `TraceContext.inject(context, parent_id=...)` injects outbound headers using your host tracing SDK's current span ID (use `inject_checked` in Rust to reject malformed overrides with `INVALID_PARENT_ID`).
+
+When each service exports compatible spans to a backend such as Jaeger or Grafana Tempo, you see the entire call chain in a single trace.
 
 ---
 
 ## Metrics for the Agentic Era
 
-Tracing tells you the *Why*; Metrics tell you the *How Much*. apcore exposes Prometheus-ready metrics that give you a bird's-eye view of your Agentic workforce:
+Tracing tells you the *Why*; Metrics tell you the *How Much*. In **`apcore-kit/ops`**, `MetricsCollector`, `MetricsObserver`, and `render_prometheus_metrics` expose Prometheus-ready metrics without coupling Core to an HTTP server:
 
 1.  **Execution Count**: Which tools are the AI's "favorites"? (Useful for optimizing frequently used paths).
 2.  **Latency by Module**: Is the AI's reasoning being slowed down by a specific legacy API?
-3.  **Validation failures** can reveal a mismatch between what callers send and what the module accepts. Use the error details to investigate the cause.
+3.  **Validation failures**: Reveals mismatches between what callers send and what the module accepts. Use the error details to investigate the cause.
+
+You can also export usage events through `UsageExporter` / `PeriodicUsageExporter` in `apcore-kit/ops` while keeping sensitive fields masked with `x-sensitive: true` and `RedactionConfig`.
 
 ---
 
-## Implementation: One-Line Observability
+## Implementation: Wire a Redacted LoggingObserver { #implementation-one-line-observability }
 
-Register `TracingMiddleware` on the Python executor with an exporter. This example writes a span to standard output.
+The earlier `TracingMiddleware` and `StdoutExporter` APIs are retired in APCore 0.35.0. Attach Kit's `LoggingObserver` directly to the Core client as a Step 11 `OutcomeObserver`:
 
 ```python
 from apcore import APCore
-from apcore.observability.tracing import StdoutExporter, TracingMiddleware
+from apcore_kit.ops import ContextLogger, LoggingObserver
 
 client = APCore()
-client.executor.use(TracingMiddleware(exporter=StdoutExporter()))
+client.add_outcome_observer(LoggingObserver(ContextLogger(name="user-service")))
 
 
 @client.module(id="demo.greet", description="Return a greeting.")
@@ -76,13 +88,13 @@ def greet(name: str) -> dict:
 client.call("demo.greet", {"name": "Ada"})
 ```
 
-For OpenTelemetry export, enable tracing and configure the OTLP exporter and collector endpoint for your SDK. [Observability cookbook](https://apcore.apstack.org/guides/cookbook-observability/).
+For OpenTelemetry export, configure sampling and the OTLP exporter in your application's OpenTelemetry SDK, create spans at the host boundary, and correlate them with `TraceContext`. See the [observability cookbook](https://apcore.apstack.org/guides/cookbook-observability/).
 
 ---
 
 ## Conclusion: Engineering Transparency
 
-Reliability in the Agentic Era is impossible without transparency. **apcore Observability 2.0** bridges the gap between software engineering and AI reasoning. It gives SREs and Developers the tools they need to monitor, debug, and optimize autonomous systems with professional precision.
+Reliability in the Agentic Era is impossible without transparency. Separating Core's pure-memory trace propagation, redaction, and audit settlement from Kit's ops observers and your host's OpenTelemetry pipeline gives SREs and developers clean, predictable observability without bloat in the runtime.
 
 ---
 
@@ -90,10 +102,10 @@ Reliability in the Agentic Era is impossible without transparency. **apcore Obse
 
 We have now deconstructed the core of apcore:
 - We looked at the **Discovery Algorithm** (Directory-as-ID).
-- We traced the **11-step Execution Pipeline**.
+- We traced the **Fixed 11-step Execution Pipeline**.
 - We explored **Strict Schemas** and **Behavioral Annotations**.
-- We secured the system with **Pattern-Based ACL** and **Approval Gates**.
-- And finally, we made it all visible with **OpenTelemetry**.
+- We secured the system with **Two-Phase Authorization / Pattern-Based ACL** and **Snapshot-Bound Approval Gates**.
+- And finally, we made it all visible with **TraceContext, OutcomeObservers, and OpenTelemetry**.
 
 **Next up** · [APCore Kit Toolkit for Module Developers](apcore-kit-toolkit-for-module-developers.md)
 

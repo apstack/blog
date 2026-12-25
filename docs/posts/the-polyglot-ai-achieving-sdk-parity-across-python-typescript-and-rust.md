@@ -150,7 +150,7 @@ Every apcore SDK must pass a shared suite of integration tests. This ensures tha
 
 *   **Schema handling** satisfies the shared protocol fixtures, including cases with optional fields.
     
-*   **Execution Pipelines** follow the same lifecycle (Submitted -> Working -> Completed).
+*   **Execution Pipelines** follow the same fixed 11-step governed sequence across Python, TypeScript, and Rust (`apcore 0.35.0` / `apcore-kit 0.3.0`), including two-phase authorization, snapshot-bound approval, and audit settlement.
     
 *   **Error Codes** are standardized across languages.
     

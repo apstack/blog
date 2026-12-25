@@ -75,13 +75,13 @@ apcore 是一套 **AI 可感知的模块标准**。每个 apcore 模块都要声
 
 *   **schema 是强制的，不是鼓励的。** 缺少 schema 或 schema 无效的模块无法注册。可选的安全等于没有安全。
 
-*   **访问策略是显式的。** 当标准策略加载了 ACL 时，就由它的规则控制访问。除非运维人员另行设定，ACL 默认拒绝不匹配的调用。只有加载 ACL，这项强制才生效。[ACL 配置](https://apcore.apstack.org/guides/acl-configuration/)
+*   **访问策略是显式的。** APCore `0.35` 在固定的 11 步流水线中对每次调用强制执行双阶段 `Authorizer` 契约。除非运维人员另行设定，`apcore-kit/config` 中的官方 YAML ACL 规则引擎默认拒绝不匹配的调用。[ACL 配置](https://apcore.apstack.org/guides/acl-configuration/)
 
-*   **破坏性操作可以要求审批。** 标准策略在执行模块之前会检查实际生效的审批要求。在默认策略下，需要审批的调用如果没有可用的处理方，就会被拒绝。
+*   **破坏性操作可以要求审批。** 固定的受治理流水线在输入校验与校验后授权完成之后检查实际生效的审批要求。在默认策略（`gate_destructive: true`）下，需要审批的调用如果没有可用的 `ApprovalHandler`，就会被拒绝。
 
 *   **标准与语言无关。** Python、TypeScript 和 Rust SDK 共享同一份规范、同一套一致性测试夹具（conformance fixtures）与同一份规范性文档。SDK 之间行为不一致，就是 bug。
 
-*   **整条流水线端到端可观测。** 每次调用都携带追踪上下文，每个步骤都发出结构化事件。在世界中行动的智能体必须可审计。否则，「自主」只是「无人看管」的另一种说法。
+*   **整条流水线端到端可观测。** 每次调用都携带 W3C `TraceContext`，并通过统一的 `AuditSink` 与只读 `OutcomeObserver` 结算。在世界中行动的智能体必须可审计。否则，「自主」只是「无人看管」的另一种说法。
 
 这些不是特性，而是底线。
 

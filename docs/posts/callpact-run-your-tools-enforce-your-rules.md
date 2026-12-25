@@ -170,7 +170,7 @@ For A2A:
 callpact a2a --acl ~/.callpact/acl.yaml
 ```
 
-Servers require an explicit `--acl` for access control. Local execution uses caller `local` and loads the default ACL when present; without a loaded ACL, access control is inactive. Transport authentication and operation authorization are separate configuration concerns.
+Servers require authentication (`--auth none` is refused), an explicit `--acl`, and a persistent fail-closed audit sink. In CallPact `0.19.0` (built on APCore `0.35.0` and APCore Kit `0.3.0`), MCP Explorer routes require the same credential as `/mcp`. Local execution uses caller `local` and loads the default ACL when present; without a loaded ACL, access control is inactive. Transport authentication and operation authorization remain separate configuration concerns.
 
 ## Include existing HTTP APIs
 
@@ -181,7 +181,7 @@ For your own specification, API origin, and reviewed policy:
 ```bash
 callpact serve --openapi ./openapi.yaml \
   --openapi-base-url https://api.example.com \
-  --acl ./acl.yaml --no-log-arguments
+  --acl ./acl.yaml
 ```
 
 The initial proxy surface supports path parameters, query parameters for GET/DELETE/HEAD/OPTIONS/TRACE, JSON bodies for POST/PUT/PATCH, and JSON responses. Multipart uploads, per-input header/cookie parameters, and non-JSON responses are outside that surface. Specification-fetch credentials, upstream API credentials, and incoming client credentials stay separate.
@@ -196,9 +196,9 @@ Several controls work together on governed CLI calls:
 - **Configured ACLs** determine which callers may invoke which modules.
 - **Approval checks** account for the arguments actually sent when a requirement comes from escalating flags. Native local execution, PATH shims, and `callpact sh` prompt on the controlling terminal and refuse a non-interactive call with a remedy rather than hanging. MCP interactive approval is opt-in and requires a compatible client. A2A has no interactive approval transport; approval-store support requires library integration.
 - **Path checks** resolve schema-typed filesystem arguments against system and credential boundaries.
-- **Process controls** use argv without evaluating a shell command string, and enforce timeouts. Captured output is bounded.
+- **Process controls** use argv without evaluating a shell command string, and enforce timeouts. Captured output is bounded. On APCore `0.35.0`, the editable middleware chain is replaced by a Step 8 `HealthOnlyCircuitBreaker` `AdmissionGuard` and the governed audit sink; failed commands are never re-dispatched automatically (even if annotated `idempotent`), because the subprocess may already have started. Legacy flags `--no-retry` and `--no-log-arguments` are accepted as compatibility no-ops—CallPact no longer logs argument or output payloads at all.
 - **Environment policy** follows the entry point. Captured execution — MCP, A2A, and module JSON — clears the environment and passes a small allowlist, so secrets in CallPact's environment cannot leak to a wrapped tool. Local `exec`, PATH shims, and `callpact sh` inherit the caller's environment so credential helpers that read `GH_TOKEN`, `AWS_PROFILE`, `KUBECONFIG`, or `SSH_AUTH_SOCK` keep working, while dynamic-loader variables (`LD_PRELOAD`, `LD_LIBRARY_PATH`, `DYLD_*`) are removed before the child starts. That inheritance is a trust decision, not a gap: a locally executed tool can use your credentials.
-- **Audit records** capture executions, refusals, and ACL decisions without storing argument values in the audit trail, and mark the execution tier that was used.
+- **Audit records** come directly from the governed audit sink (replacing the former `FailureLogMiddleware`) and capture executions, refusals, and ACL decisions without storing argument values or approval-token credentials in the audit trail or tracing output, marking the execution tier that was used.
 
 These controls have a defined reach. CallPact is **not an OS sandbox**: an allowed process runs with the host process's privileges. The calling shell owns pipes and redirections, and schema-based path checks cover declared path arguments rather than every file a process could access. The launcher changes command lookup order — `callpact sh --locked` narrows `PATH` to the shim directory plus explicit `--allow-path` entries, but absolute paths, builtins, functions, and `sudo` still run outside it. The scanned tier validates argv without turning inferred grammar into a reviewed contract. Deploy CallPact within the account, container, VM, or OS isolation boundary your workload needs; the [threat model](https://github.com/apstack/callpact/blob/main/docs/threat-model.md) explains that boundary.
 

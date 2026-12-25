@@ -56,7 +56,7 @@ Anthropic 的 MCP 是一套出色的**传输协议**。它规定了如何在客�
 
 ### APCore Kit 中的 MCP 集成 { #real-world-integration-apcore-mcp }
 
-原先独立的 MCP 适配器现在随 **APCore Kit** 一起发布，把已注册的 apcore 模块暴露为 MCP 工具。在 Python 中，用 `pip install 'apcore-kit[mcp]'` 安装。若要把它嵌入应用，从 `apcore_kit.mcp` 导入 `APCoreMCP`。`apcore-mcp` 命令仍可启动服务器。[从独立包迁移](https://apcore-kit.apstack.org/migration/unified-sdk/)。
+原先独立的 MCP 适配器现在随 **APCore Kit**（`0.3.0`，对应 `apcore>=0.35.0,<0.36`）一起发布，把已注册的 apcore 模块暴露为 MCP 工具。在 Python 中，用 `pip install 'apcore-kit[mcp]'` 安装。若要把它嵌入应用，从 `apcore_kit.mcp` 导入 `APCoreMCP`。`apcore-mcp` 命令仍可启动服务器。调用会经过 Core 固定的 11 步受治理流水线——声明旧的 `mcp.pipeline` 或 `mcp.middleware` 配置键会在启动时直接报 `CONFIG_INVALID`。[APCore 0.35 与 Kit 0.3 迁移指南](https://apcore-kit.apstack.org/migration/core-0.35-kit-0.3/)。
 
 把 apcore 当作内部标准，你会得到：
 
@@ -70,7 +70,7 @@ Anthropic 的 MCP 是一套出色的**传输协议**。它规定了如何在客�
 
 LLM 对 JSON Schema 很挑剔。例如 OpenAI 的「Strict Mode」要求 `additionalProperties: false`，并且对可选字段有特定处理方式。
 
-MCP 集成包含 **SchemaConverter** 与一个 OpenAI 工具转换器。它们连同注解映射器一起完成以下转换。
+MCP 集成包含 **SchemaConverter** 与一个 OpenAI 工具转换器，底层复用 `apcore-kit/toolkit` 中共享的 `openai_strict` 校验器。它们连同注解映射器一起完成以下转换。
 
 1.  当调用方需要一个自包含的 schema 时，schema 转换器可以把本地 `$ref` 指针内联展开。
 

@@ -27,7 +27,7 @@ description: 用 apcore-kit 内置的 schema 驱动 CLI，在终端里运行 APC
 
 在 **apcore**，我们相信：如果一个模块是「AI 可感知」的，它也应该是「开发者可感知」的。因此我们把终端可达性当作生态里的一等公民来对待。
 
-原先独立的 CLI 现在随 **APCore Kit** 一起发布。它把已注册的 apcore 模块暴露为终端命令。在 Python 中用 `pip install 'apcore-kit[cli]'` 安装；可执行文件仍叫 `apcore-cli`，Python 集成代码从 `apcore_kit.cli` 导入。[从独立包迁移](https://apcore-kit.apstack.org/migration/unified-sdk/)。
+原先独立的 CLI 现在随 **APCore Kit**（`0.3.0`，对应 `apcore>=0.35.0,<0.36`）一起发布。它把已注册的 apcore 模块暴露为终端命令，并受 Core 固定的 11 步流水线治理。在 Python 中用 `pip install 'apcore-kit[cli]'` 安装；可执行文件仍叫 `apcore-cli`，Python 集成代码从 `apcore_kit.cli` 导入。[APCore 0.35 与 Kit 0.3 迁移指南](https://apcore-kit.apstack.org/migration/core-0.35-kit-0.3/)。
 
 * * *
 

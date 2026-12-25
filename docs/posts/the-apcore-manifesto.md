@@ -77,13 +77,13 @@ Together, these turn opaque code into capabilities a model can read directly —
 
 *   **Schema is enforced, not encouraged.** A module with a missing or invalid schema cannot register. Optional safety is no safety.
     
-*   **Access policy is explicit.** When the standard strategy has a loaded ACL, its rules control access. An ACL denies unmatched calls by default unless the operator sets a different default. Load an ACL to enable that enforcement. [ACL configuration](https://apcore.apstack.org/guides/acl-configuration/)
+*   **Access policy is explicit.** APCore `0.35` enforces a two-phase `Authorizer` contract on every call inside the fixed 11-step pipeline. The official YAML ACL rule engine in `apcore-kit/config` denies unmatched calls by default unless the operator sets a different default. [ACL configuration](https://apcore.apstack.org/guides/acl-configuration/)
     
-*   **Destructive actions can require approval.** The standard strategy checks the effective approval requirement before executing the module. Under the default policy, a call that requires approval is denied if no handler is available.
+*   **Destructive actions can require approval.** The fixed governed pipeline checks the effective approval requirement after input validation and post-validation authorization. Under the default policy (`gate_destructive: true`), a call that requires approval is denied if no `ApprovalHandler` is available.
     
 *   **The standard is language-agnostic.** Python, TypeScript, and Rust SDKs share one specification, one set of conformance fixtures, one normative document. A behavior that diverges between SDKs is a bug.
     
-*   **The pipeline is observable end-to-end.** Every call carries trace context; every step emits structured events. Agents that act in the world need to be auditable. Without that, "autonomous" just means "unsupervised."
+*   **The pipeline is observable end-to-end.** Every call carries W3C `TraceContext` and settles through a unified `AuditSink` and read-only `OutcomeObserver`s. Agents that act in the world need to be auditable. Without that, "autonomous" just means "unsupervised."
     
 
 These are not features. They are the floor.

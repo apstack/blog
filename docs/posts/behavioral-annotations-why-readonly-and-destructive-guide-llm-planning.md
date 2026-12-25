@@ -53,7 +53,7 @@ The apcore protocol defines several standardized annotations that are mapped dir
     
 3.  `idempotent` declares that repeating a call with the same inputs has the same effect as making it once. Retry decisions still depend on the operation's contract and the failure outcome.
     
-4.  `requires_approval` marks a call for approval before execution when the strategy includes the approval gate. The configured handler determines how the decision is obtained.
+4.  `requires_approval` marks a call for approval before execution inside APCore's fixed 11-step governed pipeline (where `gate_destructive` also defaults to `true`). The configured `ApprovalHandler` verifies and atomically consumes single-use credentials bound to the validated invocation.
     
 5.  `open_world`: Informs the AI that this module interacts with systems outside your immediate control (e.g., sending an email or querying an external API).
     

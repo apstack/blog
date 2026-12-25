@@ -57,7 +57,7 @@ This is where apcore provides the "Soul" for the MCP "Body."
 
 ### The MCP integration in APCore Kit { #real-world-integration-apcore-mcp }
 
-The former standalone MCP adapter now ships in **APCore Kit** and exposes registered apcore modules as MCP tools. In Python, install it with `pip install 'apcore-kit[mcp]'`. To embed it in an application, import `APCoreMCP` from `apcore_kit.mcp`. The `apcore-mcp` command still starts the server. [Migrate from the standalone package](https://apcore-kit.apstack.org/migration/unified-sdk/).
+The former standalone MCP adapter now ships in **APCore Kit** (`0.3.0`, targeting `apcore>=0.35.0,<0.36`) and exposes registered apcore modules as MCP tools. In Python, install it with `pip install 'apcore-kit[mcp]'`. To embed it in an application, import `APCoreMCP` from `apcore_kit.mcp`. The `apcore-mcp` command still starts the server. Calls run through Core's fixed 11-step governed pipeline—declared legacy `mcp.pipeline` or `mcp.middleware` keys now fail startup with `CONFIG_INVALID`. [APCore 0.35 & Kit 0.3 migration guide](https://apcore-kit.apstack.org/migration/core-0.35-kit-0.3/).
 
 By using apcore as your internal standard, you get:
 
@@ -72,7 +72,7 @@ By using apcore as your internal standard, you get:
 
 LLMs are picky about JSON Schemas. OpenAI’s "Strict Mode," for example, requires `additionalProperties: false` and specific handling of optional fields.
 
-The MCP integration includes a **SchemaConverter** and an OpenAI tool converter. Together with the annotation mapper, they handle the following conversions.
+The MCP integration includes a **SchemaConverter** and an OpenAI tool converter, building on the shared `openai_strict` validator in `apcore-kit/toolkit`. Together with the annotation mapper, they handle the following conversions.
 
 1.  The schema converter can inline local `$ref` pointers when a caller needs a self-contained schema.
     

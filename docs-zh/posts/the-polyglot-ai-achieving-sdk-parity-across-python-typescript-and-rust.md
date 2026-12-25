@@ -149,7 +149,7 @@ async fn get_weather(input: self::WeatherRequest) -> Result<self::WeatherRespons
 
 *   **schema 处理**满足共享的协议测试夹具，包括含可选字段的情形。
 
-*   **执行流水线**遵循相同的生命周期（Submitted -> Working -> Completed）。
+*   **执行流水线**在 Python、TypeScript 与 Rust（`apcore 0.35.0` / `apcore-kit 0.3.0`）中遵循同一条固定的 11 步受治理序列，包括双阶段授权、快照绑定审批与审计结算。
 
 *   **错误码**在各语言之间保持一致。
 

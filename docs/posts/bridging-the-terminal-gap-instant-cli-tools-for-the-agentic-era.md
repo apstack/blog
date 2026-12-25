@@ -27,7 +27,7 @@ One of the most frustrating parts of Agent development is the "Black Box" proble
 
 At **apcore**, we believe that if a module is "AI-Perceivable," it should also be "Developer-Perceivable." This is why we prioritize terminal accessibility as a first-class citizen of our ecosystem.
 
-The former standalone CLI now ships in **APCore Kit**. It exposes registered apcore modules as terminal commands. Install it with `pip install 'apcore-kit[cli]'` in Python. The executable is still named `apcore-cli`, and Python integration code imports from `apcore_kit.cli`. [Migrate from the standalone package](https://apcore-kit.apstack.org/migration/unified-sdk/).
+The former standalone CLI now ships in **APCore Kit** (`0.3.0`, targeting `apcore>=0.35.0,<0.36`). It exposes registered apcore modules as terminal commands governed by Core's fixed 11-step pipeline. Install it with `pip install 'apcore-kit[cli]'` in Python. The executable is still named `apcore-cli`, and Python integration code imports from `apcore_kit.cli`. [APCore 0.35 & Kit 0.3 migration guide](https://apcore-kit.apstack.org/migration/core-0.35-kit-0.3/).
 
 * * *
 

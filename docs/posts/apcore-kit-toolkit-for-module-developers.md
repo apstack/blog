@@ -22,14 +22,14 @@ description: Scan and normalize module metadata with the Toolkit bundled in apco
 
 # APCore Kit Toolkit for Module Developers { #apcore-toolkit-the-utility-backbone-for-module-developers }
 
-In our previous articles, we’ve looked at the massive ecosystem of adapters (MCP, A2A, CLI) and the rigorous 11-step execution engine. But as an ecosystem grows, a new problem emerges: **Maintenance.**
+In our previous articles, we've looked at the ecosystem of adapters (MCP, A2A, CLI) and the fixed 11-step governed execution pipeline in APCore `0.35`. But as an ecosystem grows, a new problem emerges: **Maintenance.**
 
 <!-- more -->
 
 
 Every web framework—Django, Flask, FastAPI, NestJS—needs its own apcore adapter. If each of these adapters were built from scratch, the ecosystem would quickly become a fragmented mess of duplicated logic and inconsistent behavior.
 
-The **Toolkit** in APCore Kit gives framework adapters a shared set of scanners and writers. The former `apcore-toolkit` package now ships in `apcore-kit`, alongside MCP, A2A, and CLI, across Python, TypeScript, and Rust. In Python, `pip install apcore-kit` includes Toolkit, and Toolkit imports use `apcore_kit.toolkit`. The equivalent paths are `apcore-kit/toolkit` in TypeScript and `apcore_kit::toolkit` in Rust. [Migrate from the standalone packages](https://apcore-kit.apstack.org/migration/unified-sdk/).
+In **APCore Kit `0.3.0`** (paired with `apcore>=0.35.0,<0.36`), the package provides modular host layers (`config`, `runtime`, `ops`, `toolkit`, `packs`), an explicit `app` composition entry point (`create_app` / `createApp` / `AppBuilder`), the Core re-export (`apcore_kit.core`, `apcore-kit/core`, `apcore_kit::core`), and the callable surfaces (`mcp`, `a2a`, `cli`). Within Kit, **Toolkit** focuses on authoring, scanning, and file loading: shared `openai_strict` validation, `SchemaLoader` / `FileRefResolver`, bounded directory discovery, deduplicated `BindingLoader`, scanners, and writers. In Python, `pip install apcore-kit` includes Toolkit (`apcore_kit.toolkit`), matching `apcore-kit/toolkit` in TypeScript and `apcore_kit::toolkit` in Rust. [APCore 0.35 & Kit 0.3 migration guide](https://apcore-kit.apstack.org/migration/core-0.35-kit-0.3/).
 
 ---
 

@@ -22,14 +22,14 @@ description: 用 apcore-kit 内置的工具包扫描并规范化模块元数据�
 
 # APCore Kit 工具包：给模块开发者的实用工具 { #apcore-toolkit-the-utility-backbone-for-module-developers }
 
-在前面的文章里，我们看过庞大的适配器生态（MCP、A2A、CLI）与严谨的 11 步执行引擎。但随着生态成长，一个新问题浮现出来：**维护**。
+在前面的文章里，我们看过适配器生态（MCP、A2A、CLI）以及 APCore `0.35` 中固定的 11 步受治理执行流水线。但随着生态成长，一个新问题浮现出来：**维护**。
 
 <!-- more -->
 
 
 每一个 Web 框架——Django、Flask、FastAPI、NestJS——都需要自己的 apcore 适配器。如果每个适配器都从零开始写，整个生态很快就会变成一堆重复逻辑与不一致行为拼成的碎片。
 
-APCore Kit 中的 **Toolkit** 为框架适配器提供了一套共享的扫描器与写入器。原先的 `apcore-toolkit` 包现在随 `apcore-kit` 一起发布，与 MCP、A2A、CLI 并列，覆盖 Python、TypeScript 与 Rust。在 Python 中，`pip install apcore-kit` 就包含 Toolkit，Toolkit 的导入路径是 `apcore_kit.toolkit`；对应的路径在 TypeScript 中是 `apcore-kit/toolkit`，在 Rust 中是 `apcore_kit::toolkit`。[从独立包迁移](https://apcore-kit.apstack.org/migration/unified-sdk/)。
+在 **APCore Kit `0.3.0`**（对应 `apcore>=0.35.0,<0.36`）中，单包按模块化宿主层组织（`config`、`runtime`、`ops`、`toolkit`、`packs`），提供显式的 `app` 装配入口（`create_app` / `createApp` / `AppBuilder`）、Core 重导出（`apcore_kit.core`、`apcore-kit/core`、`apcore_kit::core`）以及可调用接口面（`mcp`、`a2a`、`cli`）。其中 **Toolkit** 聚焦于编写、扫描与文件加载：共享的 `openai_strict` 校验、`SchemaLoader` / `FileRefResolver`、有界目录发现、去重后的 `BindingLoader`、扫描器与写入器。在 Python 中，`pip install apcore-kit` 包含 Toolkit（`apcore_kit.toolkit`），TypeScript 与 Rust 中的对应路径分别为 `apcore-kit/toolkit` 和 `apcore_kit::toolkit`。[APCore 0.35 与 Kit 0.3 迁移指南](https://apcore-kit.apstack.org/migration/core-0.35-kit-0.3/)。
 
 ---
 

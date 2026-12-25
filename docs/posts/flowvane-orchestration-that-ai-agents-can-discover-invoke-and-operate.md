@@ -52,10 +52,12 @@ Each caller still uses its own protocol, while the underlying capability comes f
 
 Authenticated service boundaries use verified identity, task ownership, and executor capability checks. Outbound integrations can use server-owned connection profiles and credential references, with public results and diagnostics redacted. These controls give a team concrete places to enforce who may operate a workflow and how it reaches external systems.
 
-For local exploration, the unified server exposes REST, A2A, and MCP in one process:
+FlowVane `0.28.0` runs on **APCore `0.35.0`** and **`apcore-kit[a2a,cli,config,mcp,ops]>=0.3.0,<0.4`**. The executor is always governed (with the unified `ApprovalHandler` instead of `GovernedApprovalHandler`), authenticated REST calls and SSE streams bind to a dedicated `HostManaged` Core entry, and `PublicExecutor` handles output and error projection at the transport boundary. The unified server, standalone REST, standalone A2A, and MCP entry points all share a single persistent audit sink (`GovernedAuditLog` from `apcore_kit.ops`) regardless of `--auth` or loopback bind.
+
+HTTP launchers bind `127.0.0.1` by default. `flowvane serve --all` and MCP HTTP/SSE require `--auth` (plus a JWT verification key) on every bind; standalone REST and A2A require `--auth` on non-loopback binds. To start the unified server exposing REST, A2A, and MCP in one process:
 
 ```bash
-flowvane serve --all
+flowvane serve --all --auth
 ```
 
 Its default port is 8000, with REST discovery under `/modules`, HTTP documentation at `/docs`, A2A under `/a2a`, and MCP under `/mcp`.

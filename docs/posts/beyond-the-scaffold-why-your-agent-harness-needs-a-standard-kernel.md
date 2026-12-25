@@ -71,11 +71,11 @@ If the Harness is the "Scaffold" (the physical structure), apcore is the **"Nerv
 
 Let’s see how apcore standardizes the 8 duties of the harness:
 
-*   **Tools & Contracts**: apcore replaces "fuzzy" JSON definitions with **Strict Schema Enforcement** (Article #12) and the **11-step Execution Pipeline** (Article #11).
+*   **Tools & Contracts**: apcore replaces "fuzzy" JSON definitions with **Strict Schema Enforcement** (Article #12) and the **fixed 11-step governed Execution Pipeline** (Article #11).
     
-*   **Context & Identity**: The apcore **Context Object** (Article #14) propagates W3C tracing and identity across every nested call, ensuring the harness never loses track of "Who" and "Why."
+*   **Context & Identity**: The apcore **Context Object** (Article #14) propagates W3C `TraceContext` and identity across every nested call, ensuring the harness never loses track of "Who" and "Why."
     
-*   **Guardrails as Protocol**: Safety moves from the prompt to the protocol via **Pattern-Based ACL** (Article #15) and **Approval Gates** (Article #16).
+*   **Guardrails as Protocol**: Safety moves from the prompt to the protocol via **Two-Phase `Authorizer` / Pattern-Based ACL** (Article #15), **Snapshot-Bound Approval Gates** (Article #16), and a unified **`AuditSink`**.
     
 *   **Self-Healing Feedback**: Instead of generic error messages, apcore uses `ai_guidance` (Article #26)—structured feedback that tells the AI exactly how to fix its own execution mistakes.
     

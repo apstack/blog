@@ -11,23 +11,20 @@ tags:
 - approve
 - approval
 - gateway
-- trusted-site-to-buy-verified-payoneer-accounts-in-this-time
 - ai-agent
 cover: assets/images/covers/human-in-the-loop-the-runtime-enforcement-of-requiresapproval.jpg
-description: 'As AI Agents gain more autonomy, a fundamental fear has taken hold in
-  the enterprise: "What if the Agent does something it shouldn''t?"'
+description: Enforce human-in-the-loop approval in APCore 0.35 with read-only verification, snapshot-bound ApprovalBinding, and atomic single-use consumption.
 ---
 
 # Human-in-the-Loop: The Runtime Enforcement of requires_approval
 
-As AI Agents gain more autonomy, a fundamental fear has taken hold in the enterprise: *"What if the Agent does something it shouldn't?"* 
+As AI Agents gain more autonomy, a fundamental fear has taken hold in the enterprise: *"What if the Agent does something it shouldn't?"*
 
 <!-- more -->
 
+We've all seen the warnings in system prompts: *"Please be careful when deleting data."* But as every seasoned engineer knows, **a prompt is not a security policy.** If you want to prevent an AI from accidentally triggering a production deployment or wiping a database, you need a hard, runtime "Kill Switch."
 
-We’ve all seen the warnings in system prompts: *"Please be careful when deleting data."* But as every seasoned engineer knows, **a prompt is not a security policy.** If you want to prevent an AI from accidentally triggering a production deployment or wiping a database, you need a hard, runtime "Kill Switch."
-
-In the **apcore** protocol, we call this the **Approval Gate**. In this post, we explore how the `requires_approval` annotation brings "Human-in-the-Loop" (HITL) directly into the heart of the execution pipeline.
+In the **apcore** protocol, we call this the **Approval Gate**. In **APCore 0.35.0**, approval is enforced directly inside the fixed 11-step governed pipeline with read-only verification, snapshot-bound single-use credentials, and atomic consumption before dispatch.
 
 ---
 
@@ -35,20 +32,29 @@ In the **apcore** protocol, we call this the **Approval Gate**. In this post, we
 
 Autonomous Agents are designed to loop: they plan, execute, observe, and repeat. The problem arises during the "Execute" phase. If an Agent decides that the best way to "optimize disk space" is to delete your `var/log` directory, it will try to do so instantly.
 
-Traditional systems try to solve this with prompt engineering or post-execution auditing. **Both are too slow.** 
+Traditional systems try to solve this with prompt engineering or post-execution auditing. **Both are too slow.**
 
-At **apcore**, we implement HITL at **Step 5** of our 11-step pipeline. Before the validation runs, and long before your code is executed, the `Executor` checks for the "Approval" flag.
+In **apcore 0.35.0**, the Approval Gate runs across three coordinated points of the fixed 11-step pipeline—*after* input normalization, validation, and post-validation authorization, so a human always approves the exact validated arguments that will run:
+
+1.  **Step 1**: Extract any caller-supplied approval resume credential from business inputs before validation or logging.
+2.  **Step 7**: Merge approval requirements from effective annotations, `ExecutionPolicy`, and both authorization decisions. Request a new decision via `request_approval`, or run read-only `verify_approval` against any supplied credential and complete `ApprovalBinding`.
+3.  **Step 8**: Resolve mandatory audit intent first, then call `consume_approval` to atomically verify and consume the single-use credential before Core dispatches the module. If mandatory audit reservation fails, the credential stays unconsumed.
 
 ---
 
 ## The `requires_approval` Annotation
 
-Marking a module as "High Stakes" is a single-line operation in apcore:
+Marking a module as high stakes is a single annotation flag in apcore. In `0.35.0`, `gate_destructive` also defaults to `true`, so effective `destructive` annotations require approval unless explicitly opted out in `ExecutionPolicy`:
 
 ```python
-from apcore import APCore, ApprovalDeniedError
+from apcore import APCore, APCoreOptions, AllowAllAuthorizer, ApprovalDeniedError, InMemoryAuditSink
 
-client = APCore()
+client = APCore(
+    options=APCoreOptions(
+        authorizer=AllowAllAuthorizer(),
+        audit_sink=InMemoryAuditSink(),
+    )
+)
 
 
 @client.module(
@@ -66,38 +72,47 @@ except ApprovalDeniedError as error:
     print(f"Blocked without an approval handler: {error.code}")
 ```
 
-The standard strategy evaluates approval before calling `deploy`. Under the default policy, the example raises `ApprovalDeniedError` because no handler is configured. With a handler, the call follows its decision. [Approval system reference](https://apcore.apstack.org/features/approval-system/).
+Without a configured handler, the governed executor fails closed with `APPROVAL_DENIED`. When an `ApprovalHandler` is supplied, every call follows its `approved`, `rejected`, `timeout`, or `pending` decision. See the [approval system reference](https://apcore.apstack.org/features/approval-system/).
 
 ---
 
 ## Pluggable Approval Handlers
 
-The beauty of apcore is that the "Human" doesn't have to be in any specific UI. Because apcore is a protocol, the approval request is projected onto whichever **Surface** the caller is using:
+In APCore 0.35.0, the unified asynchronous `ApprovalHandler` protocol replaces the earlier `CallbackApprovalHandler` and `GovernedApprovalHandler` APIs with three methods:
+
+- **`request_approval`** (`requestApproval` in TypeScript): Request a new decision for a validated invocation.
+- **`verify_approval`** (`verifyApproval` in TypeScript): Read-only check of an issued grant against the complete `ApprovalBinding` and current time.
+- **`consume_approval`** (`consumeApproval` in TypeScript): Atomically verify scope, expiry, revocation, and consumption state and mark the single-use grant consumed.
+
+The `ApprovalBinding` binds each grant to the registry namespace, module and version, registration generation, caller, identity, canonical digest of validated arguments, and trusted scope (entry, partition, authority, approval requirement, and revocation epoch). When audit acknowledgement is required, `ApprovalAuditCoordinator` confirms the audit gate before a pending grant can be redeemed.
+
+Because apcore is a protocol, approval requests project onto whichever **Surface** the caller is using:
 
 ### 1. The CLI Surface
 The `apcore-cli` command from APCore Kit prompts for confirmation in an interactive terminal:
 `Module 'ops.deploy' requires approval. Proceed? [y/N]`
 
 ### 2. The MCP Surface
-APCore Kit's MCP integration can use **Elicitation** when the server enables interactive approval and the client supports it. The client can then ask the person to approve or deny the tool call. [MCP approval handler](https://apcore-kit.apstack.org/mcp/features/approval-handler/).
+APCore Kit's MCP integration can use **Elicitation** when the server enables interactive approval and the client supports it. For async resume flows, callers retry the original arguments with the private credential supplied through `params._meta.approvalId`. [MCP approval handler](https://apcore-kit.apstack.org/mcp/features/approval-handler/).
 
 ### 3. The Agent-to-Agent (A2A) Surface
-In the Python A2A integration, a pending Core approval maps to `TASK_STATE_INPUT_REQUIRED`. Completing the approval requires a separately configured workflow. [APCore Kit migration and protocol notes](https://apcore-kit.apstack.org/migration/unified-sdk/#protocol-sdk-versions).
+In the A2A integration, a pending Core approval maps to `TASK_STATE_INPUT_REQUIRED`. When the host delivers the private credential through its authenticated review channel, the caller sends a new `SendMessage` request for the same skill and original arguments with `_approval_token` alongside them. Core strips it before validation, verifies the bound invocation, and consumes it atomically at Step 8.
 
 ---
 
-## Bypassing Approval: The Trusted Context
+## Policy Rules and Test Handlers { #bypassing-approval-the-trusted-context }
 
-There are scenarios where you *want* to bypass the gate—for example, during automated CI/CD runs or when a highly trusted system administrator is using the CLI.
+Rather than bypassing governance, configure approval requirements explicitly with `ExecutionPolicy` and `PolicyRule`, or supply a test handler for local development:
 
-- The CLI supports `-y` or `--yes` to auto-approve the command's interactive prompt.
-- An application can use a `CallbackApprovalHandler` to make approval decisions from trusted, verified identity information. Configure the handler on the executor. [Approval handlers](https://apcore.apstack.org/features/approval-system/).
+- **Local tests**: `InMemoryApprovalHandler(default_decision="approved")` implements all three methods in memory (its default decision is rejection). Production services that span processes or restarts should back `ApprovalHandler` with a durable store using an authoritative clock.
+- **CLI automation**: `apcore-cli` supports `-y` or `--yes` to auto-approve its interactive terminal prompt.
+- **Policy scoping**: `PolicyRule("orders.delete_*", requires_approval=True)` can require sign-off by module pattern, while setting `gate_destructive=False` removes only the default gate for `destructive` annotations without disabling explicit approval rules.
 
 ---
 
 ## Conclusion: Bridging Fear and Autonomy
 
-The path to production AI is not about making models "smarter"—it's about making our infrastructure **safer**. By enforcing "Human-in-the-Loop" at the protocol level, **apcore** gives enterprises the confidence to deploy autonomous Agents, knowing that the "Brake Pedal" is always under human control.
+The path to production AI is not about making models "smarter"—it's about making our infrastructure **safer**. By enforcing snapshot-bound, single-use "Human-in-the-Loop" gates inside the fixed governed pipeline, **apcore 0.35** gives enterprises the confidence to deploy autonomous Agents, knowing that the "Brake Pedal" is always verified at runtime.
 
 **Next up: [Observability 2.0: Tracing AI "Thought Chains" with OpenTelemetry](observability-20-tracing-ai-thought-chains-with-opentelemetry.md)**
 
